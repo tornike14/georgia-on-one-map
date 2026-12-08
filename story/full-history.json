@@ -11608,10 +11608,10 @@
     "ka": "1921"
    },
    "dur": 7.35,
-   "read": 2.07,
+   "read": 3.63,
    "title": {
-    "en": "1921: The Red Army invades. Tbilisi falls",
-    "ka": "1921: წითელი არმია შემოიჭრება. თბილისი ეცემა"
+    "en": "1921: Soviet Russia invades. Tbilisi falls",
+    "ka": "1921: საბჭოთა რუსეთი შემოიჭრება. თბილისი ეცემა"
    },
    "camera": [
     [
@@ -11666,16 +11666,16 @@
       "ka": "სურ. 56"
      },
      "lines": {
-      "en": "The Red Army\ninvades. Tbilisi falls.",
-      "ka": "წითელი არმია\nშემოიჭრება. თბილისი\nეცემა."
+      "en": "Soviet Russia\ninvades. Tbilisi falls.",
+      "ka": "საბჭოთა რუსეთი\nშემოიჭრება. თბილისი\nეცემა."
      }
     },
     {
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "Breaking the 1920 treaty, Soviet Russia's 11th Army invades from Azerbaijan and Armenia and takes Tbilisi on 25 February. Other columns come down the coast and over the passes. The government leaves Batumi by sea.",
-      "ka": "1920 წლის ხელშეკრულების დარღვევით საბჭოთა რუსეთის მე-11 არმია აზერბაიჯანიდან და სომხეთიდან შემოიჭრება და 25 თებერვალს თბილისს იღებს. სხვა ნაწილები სანაპიროზე და უღელტეხილებით მოდიან. მთავრობა ბათუმიდან ზღვით მიდის."
+      "en": "Breaking the 1920 treaty, Soviet Russia's 11th Army invades from Azerbaijan and Armenia and takes Tbilisi on 25 February. Other columns come down the coast and over the passes. The government leaves Batumi by sea, and Georgia is occupied and annexed.",
+      "ka": "1920 წლის ხელშეკრულების დარღვევით საბჭოთა რუსეთის მე-11 არმია აზერბაიჯანიდან და სომხეთიდან შემოიჭრება და 25 თებერვალს თბილისს იღებს. სხვა ნაწილები სანაპიროზე და უღელტეხილებით მოდიან. მთავრობა ბათუმიდან ზღვით მიდის, საქართველო კი ოკუპირებული და ანექსირებულია."
      }
     },
     {
@@ -12080,7 +12080,7 @@
     "ka": "დაახ. 1924"
    },
    "dur": 6.75,
-   "read": 1.11,
+   "read": 2.05,
    "title": {
     "en": "c. 1924: August Uprising against Soviet rule",
     "ka": "დაახ. 1924: აგვისტოს აჯანყება საბჭოთა ხელისუფლების წინააღმდეგ"
@@ -12150,8 +12150,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "An armed national uprising against Soviet rule breaks out across Georgia in late August 1924. It is crushed within days and followed by mass executions and deportations.",
-      "ka": "1924 წლის აგვისტოს ბოლოს საბჭოთა ხელისუფლების წინააღმდეგ შეიარაღებული ეროვნული აჯანყება იწყება მთელ საქართველოში. რამდენიმე დღეში ახშობენ, რასაც მასობრივი დახვრეტები და გადასახლებები მოსდევს."
+      "en": "An armed national uprising against Soviet rule breaks out across Georgia in late August 1924. The Soviet authorities crush it within days, then carry out mass executions and deportations.",
+      "ka": "1924 წლის აგვისტოს ბოლოს საბჭოთა ხელისუფლების წინააღმდეგ შეიარაღებული ეროვნული აჯანყება იწყება მთელ საქართველოში. საბჭოთა ხელისუფლება მას რამდენიმე დღეში ახშობს, რასაც მასობრივი დახვრეტები და გადასახლებები მოსდევს."
      }
     },
     {
@@ -12238,10 +12238,10 @@
     "ka": "9 აპრ. 1989"
    },
    "dur": 6.75,
-   "read": 1.45,
+   "read": 2.05,
    "title": {
-    "en": "9 Apr 1989: Soviet troops crush a rally in Tbilisi",
-    "ka": "9 აპრ. 1989: საბჭოთა ჯარი არბევს აქციას თბილისში"
+    "en": "9 Apr 1989: Soviet troops kill peaceful protesters in Tbilisi",
+    "ka": "9 აპრ. 1989: საბჭოთა ჯარი მშვიდობიან დემონსტრანტებს ხოცავს"
    },
    "camera": [
     [
@@ -12300,16 +12300,16 @@
       "ka": "სურ. 59"
      },
      "lines": {
-      "en": "Soviet troops crush\na rally in Tbilisi.",
-      "ka": "საბჭოთა ჯარი\nარბევს აქციას\nთბილისში."
+      "en": "Soviet troops kill\npeaceful protesters\nin Tbilisi.",
+      "ka": "საბჭოთა ჯარი\nმშვიდობიან\nდემონსტრანტებს ხოცავს."
      }
     },
     {
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "Soviet troops break up a peaceful pro-independence rally in front of the government building on Rustaveli Avenue, killing about twenty people and injuring hundreds. Georgian opinion turns firmly toward independence.",
-      "ka": "საბჭოთა ჯარი რუსთაველის გამზირზე, მთავრობის სასახლესთან, დამოუკიდებლობის მომხრეთა მშვიდობიან აქციას არბევს. დაახლოებით ოცი ადამიანი იღუპება, ასობით დაშავდა. საზოგადოება საბოლოოდ დამოუკიდებლობისკენ იხრება."
+      "en": "Soviet troops attack a peaceful pro-independence rally on Rustaveli Avenue with entrenching shovels and gas, killing about twenty people, most of them women, and injuring hundreds. Georgian opinion turns firmly toward independence.",
+      "ka": "საბჭოთა ჯარი რუსთაველის გამზირზე დამოუკიდებლობის მომხრეთა მშვიდობიან აქციას სასაპიერო ნიჩბებითა და გაზით უტევს. იღუპება დაახლოებით ოცი ადამიანი, უმეტესად ქალები, ასობით დაშავდა. საზოგადოება საბოლოოდ დამოუკიდებლობისკენ იხრება."
      }
     },
     {
@@ -12381,7 +12381,7 @@
     "ka": "5 იან. 1991"
    },
    "dur": 5.6,
-   "read": 7.57,
+   "read": 8.5,
    "title": {
     "en": "5 Jan 1991: War in the Tskhinvali region",
     "ka": "5 იან. 1991: ომი ცხინვალის რეგიონში"
@@ -12451,8 +12451,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "Weeks after Georgia's Supreme Council abolishes the South Ossetian autonomous region, Georgian militia are sent to Tskhinvali. Fighting lasts until Shevardnadze and Yeltsin sign a ceasefire at Sochi in June 1992. Russian peacekeepers arrive, and most of the region stays outside Tbilisi's control.",
-      "ka": "საქართველოს უზენაესი საბჭო სამხრეთ ოსეთის ავტონომიურ ოლქს აუქმებს და რამდენიმე კვირაში ქართული მილიცია ცხინვალში იგზავნება. ბრძოლა 1992 წლის ივნისამდე გრძელდება, როცა შევარდნაძე და ელცინი სოჭში ზავს აწერენ ხელს. შემოდიან რუსი სამშვიდობოები, რეგიონის უმეტესი ნაწილი კი თბილისის კონტროლს გარეთ რჩება."
+      "en": "Weeks after Georgia's Supreme Council abolishes the South Ossetian autonomous region, Georgian militia are sent to Tskhinvali. Fighting lasts until Shevardnadze and Yeltsin sign a ceasefire at Sochi in June 1992. Russian, Georgian and Ossetian peacekeepers arrive, and most of the region stays outside Tbilisi's control.",
+      "ka": "საქართველოს უზენაესი საბჭო სამხრეთ ოსეთის ავტონომიურ ოლქს აუქმებს და რამდენიმე კვირაში ქართული მილიცია ცხინვალში იგზავნება. ბრძოლა 1992 წლის ივნისამდე გრძელდება, როცა შევარდნაძე და ელცინი სოჭში ზავს აწერენ ხელს. შემოდიან რუსი, ქართველი და ოსი სამშვიდობოები, რეგიონის უმეტესი ნაწილი კი თბილისის კონტროლს გარეთ რჩება."
      }
     },
     {
@@ -12711,7 +12711,7 @@
     "ka": "1993"
    },
    "dur": 7.35,
-   "read": 3.95,
+   "read": 6.44,
    "title": {
     "en": "1993: Russian-backed separatists take Sukhumi",
     "ka": "1993: რუსეთის მხარდაჭერით სეპარატისტები სოხუმს იღებენ"
@@ -12777,8 +12777,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "In August 1992 Tbilisi sends government troops to Abkhazia, part of Georgia. Armed and backed from the air by Russian forces, the separatists break a ceasefire in September 1993 and take Sukhumi. 230,000 to 250,000 people, mostly Georgians, are driven out.",
-      "ka": "1992 წლის აგვისტოში თბილისი სამთავრობო ჯარს აგზავნის აფხაზეთში, საქართველოს ნაწილში. რუსული ძალების მიერ შეიარაღებული და ჰაერიდან მხარდაჭერილი სეპარატისტები 1993 წლის სექტემბერში ზავს არღვევენ და სოხუმს იღებენ. სახლებიდან განდევნეს 230-250 ათასი ადამიანი, უმეტესად ქართველები."
+      "en": "In August 1992 Tbilisi sends troops to Abkhazia, part of Georgia, where Georgians outnumber the Abkhaz more than two to one. With Russian weapons, Russian air strikes and fighters from Russia's North Caucasus, the separatists break a ceasefire in September 1993 and take Sukhumi. 230,000 to 250,000 people, mostly Georgians, are driven out.",
+      "ka": "1992 წლის აგვისტოში თბილისი ჯარს აგზავნის აფხაზეთში, საქართველოს ნაწილში, სადაც ქართველები აფხაზებზე ორჯერ მეტნი არიან. რუსული იარაღით, რუსული ავიადარტყმებითა და რუსეთის ჩრდილოეთ კავკასიიდან მოსული მებრძოლებით სეპარატისტები 1993 წლის სექტემბერში ზავს არღვევენ და სოხუმს იღებენ. სახლებიდან განდევნეს 230-250 ათასი ადამიანი, უმეტესად ქართველები."
      }
     },
     {
@@ -13225,7 +13225,7 @@
     "ka": "2008"
    },
    "dur": 8.35,
-   "read": 2.49,
+   "read": 3.93,
    "title": {
     "en": "2008: August 2008: Russia invades",
     "ka": "2008: 2008 წლის აგვისტო: რუსეთი შემოიჭრა"
@@ -13291,8 +13291,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "As fighting breaks out at Tskhinvali on 7-8 August, Russia invades. Its troops pour in through the Roki Tunnel and from Abkhazia and occupy Gori, Zugdidi, Senaki and Poti. Russia recognises both regions as states and occupies them to this day.",
-      "ka": "როცა 7-8 აგვისტოს ცხინვალთან ბრძოლა იწყება, რუსეთი საქართველოში შემოიჭრება. რუსული ჯარი როკის გვირაბიდან და აფხაზეთიდან შემოდის და იკავებს გორს, ზუგდიდს, სენაკსა და ფოთს. რუსეთი ორივე რეგიონს სახელმწიფოდ ცნობს. ორივე დღემდე ოკუპირებულია."
+      "en": "Russia, which had armed and trained the separatists, invades as fighting breaks out at Tskhinvali on 7-8 August. Its troops pour in through the Roki Tunnel and from Abkhazia and occupy Gori, Zugdidi, Senaki and Poti. Russia declares both regions 'independent' and occupies them to this day.",
+      "ka": "რუსეთი, რომელიც სეპარატისტებს აიარაღებდა და წვრთნიდა, 7-8 აგვისტოს ცხინვალთან ბრძოლის დაწყებისას საქართველოში შემოიჭრება. რუსული ჯარი როკის გვირაბიდან და აფხაზეთიდან შემოდის და იკავებს გორს, ზუგდიდს, სენაკსა და ფოთს. რუსეთი ორივე რეგიონს „დამოუკიდებლად“ აცხადებს და დღემდე ოკუპირებული ჰყავს."
      }
     },
     {
