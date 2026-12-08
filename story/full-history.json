@@ -335,7 +335,7 @@
      "at": 1.05,
      "text": {
       "en": "In year 1 the east is the Kingdom of Iberia, called Kartli by Georgians, ruled from Mtskheta. The west is Colchis. The two great powers, Rome and Parthia, stand on either side.",
-      "ka": "პირველ წელს აღმოსავლეთში იბერიის სამეფოა, რომელსაც ქართველები ქართლს უწოდებენ, დედაქალაქით მცხეთაში. დასავლეთში კოლხეთია. ორი დიდი სახელმწიფო, რომი და პართია, ორივე მხრიდან დგას."
+      "ka": "პირველ წელს აღმოსავლეთში იბერიის სამეფოა, რომელსაც ქართველები ქართლს უწოდებენ, დედაქალაქით მცხეთაში. დასავლეთში კოლხეთია. ორი დიდი სახელმწიფო, რომი და პართია, აქეთ-იქით დგანან."
      }
     },
     {
@@ -753,7 +753,7 @@
    "dur": 6.25,
    "read": 2.67,
    "title": {
-    "en": "c. AD 337: King Mirian III adopts Christianity at Mtskheta",
+    "en": "c. AD 337: King Mirian III turns Christian",
     "ka": "დაახ. 337: მეფე მირიან III იღებს ქრისტიანობას"
    },
    "camera": [
@@ -1244,9 +1244,9 @@
     "ka": "ახ. წ. 482"
    },
    "dur": 7.25,
-   "read": 2.49,
+   "read": 3.11,
    "title": {
-    "en": "AD 482: Vakhtang Gorgasali revolts against Persia",
+    "en": "AD 482: Vakhtang Gorgasali rises against Persia",
     "ka": "ახ. წ. 482: ვახტანგ გორგასალი უჯანყდება სპარსეთს"
    },
    "camera": [
@@ -1313,8 +1313,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "King Vakhtang I kills Varsken, Persia's governor of the borderland, and rises against Shah Peroz together with the Armenians. Persian armies overrun Iberia and he flees west to Egrisi until Peroz dies in 484.",
-      "ka": "მეფე ვახტანგ I კლავს ვარსქენს, სპარსეთის მმართველს, და სომხებთან ერთად შაჰ პეროზს უჯანყდება. სპარსული ჯარი ქართლს იკავებს და ვახტანგი დასავლეთით, ეგრისში გარბის, სანამ 484 წელს პეროზი არ კვდება."
+      "en": "King Vakhtang I kills the pitiakhsh Varsken, who ruled the borderland for Persia, and rises against Shah Peroz together with the Armenians. Persian armies overrun Iberia and he flees west to Egrisi until Peroz dies in 484.",
+      "ka": "მეფე ვახტანგ I კლავს ვარსქენ პიტიახშს, სპარსეთის ერთგულ მმართველს, და სომხებთან ერთად შაჰ პეროზს უჯანყდება. სპარსული ჯარი ქართლს იკავებს და ვახტანგი დასავლეთით, ეგრისში გარბის, სანამ 484 წელს პეროზი არ კვდება."
      }
     },
     {
@@ -1429,16 +1429,17 @@
      "at": 3.95,
      "name": "shah_ancient",
      "ll": [
-      44.7925,
-      41.7225
+      46.6,
+      40.9
      ],
-     "dx": -480,
-     "dy": 60,
+     "dx": 0,
+     "dy": -135,
      "scale": 0.62,
      "label": {
       "en": "Peroz",
       "ka": "პეროზი"
-     }
+     },
+     "near": true
     },
     {
      "kind": "note",
@@ -1486,7 +1487,7 @@
    "dur": 6.45,
    "read": 2.23,
    "title": {
-    "en": "c. AD 500: Tbilisi replaces Mtskheta as Iberia's capital",
+    "en": "c. AD 500: Tbilisi becomes the capital",
     "ka": "დაახ. 500: თბილისი ხდება დედაქალაქი"
    },
    "camera": [
@@ -1554,8 +1555,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "Georgian tradition says Vakhtang Gorgasali founded Tbilisi by its hot springs and moved the royal seat there from Mtskheta, about 30 km down the Kura. Mtskheta stays the centre of the Church.",
-      "ka": "ქართული გადმოცემით ვახტანგ გორგასალმა თბილისი თბილ წყაროებთან დააარსა და სამეფო კარი მცხეთიდან, მტკვარს ქვემოთ დაახლოებით 30 კმ-ზე, აქ გადმოიტანა. მცხეთა ეკლესიის ცენტრად რჩება."
+      "en": "Georgian tradition says Vakhtang Gorgasali founded Tbilisi by its hot springs and moved the royal seat there from Mtskheta, a short way down the Kura. Mtskheta stays the centre of the Church.",
+      "ka": "ქართული გადმოცემით ვახტანგ გორგასალმა თბილისი თბილ წყაროებთან დააარსა და სამეფო კარი მცხეთიდან, მტკვრის დინებით ქვემოთ, აქ გადმოიტანა. მცხეთა ეკლესიის ცენტრად რჩება."
      }
     },
     {
@@ -1657,7 +1658,7 @@
    "dur": 7.2,
    "read": 2.22,
    "title": {
-    "en": "c. AD 522: Persia occupies Iberia; its king flees west",
+    "en": "c. AD 522: Persia occupies Iberia. The king flees west",
     "ka": "დაახ. 522: სპარსეთი იკავებს ქართლს. მეფე დასავლეთით გარბის"
    },
    "camera": [
@@ -1726,7 +1727,7 @@
      "at": 0.8,
      "text": {
       "en": "Shah Kavad I orders the Christian Iberians to adopt Persian customs. Their king appeals to Emperor Justin I, is overpowered by a Persian army and flees west to Lazica. Persian garrisons now hold Iberia.",
-      "ka": "შაჰი ყავად I ქრისტიან ქართველებს სპარსული წესების მიღებას უბრძანებს. მეფე იმპერატორ იუსტინე I-ს მიმართავს, მაგრამ სპარსული ჯარი ამარცხებს და ის დასავლეთით, ლაზიკაში გარბის. ქართლში სპარსული გარნიზონები დგება."
+      "ka": "შაჰი კავად I ქრისტიან ქართველებს სპარსული წესების მიღებას უბრძანებს. მეფე იმპერატორ იუსტინე I-ს მიმართავს, მაგრამ სპარსული ჯარი ამარცხებს და ის დასავლეთით, ლაზიკაში გარბის. ქართლში სპარსული გარნიზონები დგება."
      }
     },
     {
@@ -1837,16 +1838,17 @@
      "at": 3.9,
      "name": "shah_ancient",
      "ll": [
-      44.7194,
-      41.8464
+      46.6,
+      40.9
      ],
-     "dx": -250,
-     "dy": 20,
+     "dx": 0,
+     "dy": -135,
      "scale": 0.62,
      "label": {
       "en": "Kavad I",
-      "ka": "ყავად I"
-     }
+      "ka": "კავად I"
+     },
+     "near": true
     },
     {
      "kind": "note",
@@ -1879,7 +1881,7 @@
    "dur": 7.25,
    "read": 2.17,
    "title": {
-    "en": "AD 541: Khosrow I invades Lazica and takes Petra",
+    "en": "AD 541: Persia takes Petra on the Black Sea",
     "ka": "ახ. წ. 541: სპარსეთი იღებს პეტრას შავ ზღვაზე"
    },
    "camera": [
@@ -2099,7 +2101,7 @@
    "dur": 6.15,
    "read": 3.01,
    "title": {
-    "en": "AD 551: Romans retake Petra; Persians fail at Archaeopolis",
+    "en": "AD 551: Rome retakes Petra. Persia fails at Archaeopolis",
     "ka": "ახ. წ. 551: რომი იბრუნებს პეტრას. სპარსეთი მარცხდება არქეოპოლისთან"
    },
    "camera": [
@@ -2309,10 +2311,10 @@
     "en": "c. AD 562",
     "ka": "დაახ. 562"
    },
-   "dur": 7.15,
-   "read": 1.96,
+   "dur": 6.15,
+   "read": 2.96,
    "title": {
-    "en": "c. AD 562: Fifty-Year Peace: Persia gives up Lazica",
+    "en": "c. AD 562: Fifty-Year Peace: Persia leaves Lazica",
     "ka": "დაახ. 562: 50-წლიანი ზავი: სპარსეთი ტოვებს ლაზიკას"
    },
    "camera": [
@@ -2334,7 +2336,7 @@
      }
     ],
     [
-     7.15,
+     6.15,
      {
       "fit": [
        39.017,
@@ -2433,38 +2435,6 @@
     {
      "kind": "piece",
      "at": 2.15,
-     "name": "emperor",
-     "ll": [
-      40.9411,
-      37.1778
-     ],
-     "dx": -250,
-     "dy": 20,
-     "scale": 0.62,
-     "label": {
-      "en": "Justinian I",
-      "ka": "იუსტინიანე I"
-     }
-    },
-    {
-     "kind": "piece",
-     "at": 2.65,
-     "name": "shah_ancient",
-     "ll": [
-      40.9411,
-      37.1778
-     ],
-     "dx": -480,
-     "dy": 60,
-     "scale": 0.62,
-     "label": {
-      "en": "Khosrow I",
-      "ka": "ხოსრო I"
-     }
-    },
-    {
-     "kind": "piece",
-     "at": 3.15,
      "name": "scroll",
      "ll": [
       40.9411,
@@ -2477,7 +2447,7 @@
     },
     {
      "kind": "stamp",
-     "at": 3.75,
+     "at": 2.75,
      "ll": [
       40.9411,
       37.1778
@@ -2493,7 +2463,7 @@
     },
     {
      "kind": "note",
-     "at": 4.449999999999999,
+     "at": 3.45,
      "ll": [
       40.9411,
       37.1778
@@ -2522,7 +2492,7 @@
    "dur": 7.95,
    "read": 0.85,
    "title": {
-    "en": "c. AD 580: Persia abolishes Iberia's kingship; Guaram follows",
+    "en": "c. AD 580: Persia abolishes Iberia's kingship",
     "ka": "დაახ. 580: სპარსეთი აუქმებს ქართლის მეფობას"
    },
    "camera": [
@@ -2591,7 +2561,7 @@
      "at": 0.8,
      "text": {
       "en": "When King Bakur III dies, Shah Hormizd IV ends the Iberian monarchy and rules Kartli directly. In 588 Emperor Maurice sends Guaram to Mtskheta as presiding prince, but not as king.",
-      "ka": "მეფე ბაკურ III-ის სიკვდილის შემდეგ შაჰი ჰორმიზდ IV ქართლის მეფობას აუქმებს და ქვეყანას პირდაპირ მართავს. 588 წელს იმპერატორი მავრიკე მცხეთაში გუარამს გზავნის ერისმთავრად, არა მეფედ."
+      "ka": "მეფე ბაკურ III-ის სიკვდილის შემდეგ შაჰი ჰორმიზდ IV ქართლის მეფობას აუქმებს და ქვეყანას პირდაპირ მართავს. 588 წელს იმპერატორი მავრიკიოსი მცხეთაში გუარამს გზავნის ერისმთავრად, არა მეფედ."
      }
     },
     {
@@ -2693,8 +2663,8 @@
    "dur": 7.16,
    "read": 2.26,
    "title": {
-    "en": "c. AD 627: Heraclius and the Khazars take Tbilisi",
-    "ka": "დაახ. 627: ჰერაკლე და ხაზარები იღებენ თბილისს"
+    "en": "c. AD 627: Heraclius besieges Tbilisi; the Khazars take it",
+    "ka": "დაახ. 627: ჰერაკლე თბილისს ალყას არტყამს, ხაზარები იღებენ"
    },
    "camera": [
     [
@@ -2753,8 +2723,8 @@
       "ka": "სურ. 12"
      },
      "lines": {
-      "en": "Heraclius and the\nKhazars take Tbilisi.",
-      "ka": "ჰერაკლე და ხაზარები\nიღებენ თბილისს."
+      "en": "Heraclius besieges\nTbilisi; the Khazars\ntake it.",
+      "ka": "ჰერაკლე თბილისს\nალყას არტყამს,\nხაზარები იღებენ."
      }
     },
     {
@@ -2931,7 +2901,7 @@
    "dur": 6.49,
    "read": 3.15,
    "title": {
-    "en": "c. AD 654: Arabs reach Tbilisi; Habib's protection charter",
+    "en": "c. AD 654: The Arabs reach Tbilisi",
     "ka": "დაახ. 654: არაბები აღწევენ თბილისს"
    },
    "camera": [
@@ -3168,7 +3138,7 @@
    "dur": 7.8,
    "read": 1.12,
    "title": {
-    "en": "c. AD 735: Marwan the Deaf devastates Kartli and Egrisi",
+    "en": "c. AD 735: Marwan the Deaf ravages Kartli and Egrisi",
     "ka": "დაახ. 735: მურვან ყრუ აოხრებს ქართლსა და ეგრისს"
    },
    "camera": [
@@ -3237,7 +3207,7 @@
      "at": 0.8,
      "text": {
       "en": "The Umayyad governor Marwan, called Murvan Qru (the Deaf) in Georgian, ravages Kartli and chases its princes into western Georgia. The fortress of Anakopia stops him. An emir is then seated in Tbilisi.",
-      "ka": "ომაიანთა მმართველი მარვანი, ქართულად მურვან ყრუ, ქართლს აოხრებს და მთავრებს დასავლეთ საქართველოში მისდევს. ანაკოფიის ციხესთან ჩერდება. ამის შემდეგ თბილისში არაბი ამირა ჯდება."
+      "ka": "ომაიანთა მმართველი მარვანი, ქართულად მურვან ყრუ, ქართლს აოხრებს და მთავრებს დასავლეთ საქართველოში მისდევს. ანაკოფიის ციხე მას აჩერებს. ამის შემდეგ თბილისში არაბი ამირა ჯდება."
      }
     },
     {
@@ -3424,7 +3394,7 @@
    "dur": 5.75,
    "read": 3.65,
    "title": {
-    "en": "c. AD 790: Leon II founds the Kingdom of Abkhazia",
+    "en": "c. AD 790: Leon II founds the Kingdom of the Abkhazians",
     "ka": "დაახ. 790: ლეონ II აარსებს აფხაზთა სამეფოს"
    },
    "camera": [
@@ -3484,7 +3454,7 @@
       "ka": "სურ. 15"
      },
      "lines": {
-      "en": "Leon II founds the\nKingdom of Abkhazia.",
+      "en": "Leon II founds the\nKingdom of the\nAbkhazians.",
       "ka": "ლეონ II აარსებს\nაფხაზთა სამეფოს."
      }
     },
@@ -3572,7 +3542,7 @@
       42.75
      ],
      "text": {
-      "en": "Kingdom of\nAbkhazia",
+      "en": "Kingdom of the\nAbkhazians",
       "ka": "აფხაზთა\nსამეფო"
      },
      "size": 100,
@@ -3591,7 +3561,7 @@
     "ka": "ახ. წ. 813"
    },
    "dur": 5.85,
-   "read": 3.79,
+   "read": 5.23,
    "title": {
     "en": "AD 813: Ashot I Bagrationi founds Tao-Klarjeti",
     "ka": "ახ. წ. 813: აშოტ I ბაგრატიონი აარსებს ტაო-კლარჯეთს"
@@ -3660,8 +3630,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "Driven out of Kartli by the Arabs, Ashot I Bagrationi settles in Klarjeti and rebuilds the fortress of Artanuji. Byzantium recognises him as prince of Iberia. A Bagratid state grows here, out of the emir's reach.",
-      "ka": "არაბებისგან ქართლიდან განდევნილი აშოტ I ბაგრატიონი კლარჯეთში სახლდება და არტანუჯის ციხეს აღადგენს. ბიზანტია მას ქართლის მთავრად ცნობს. აქ, ამირას მიუწვდომელ ადგილას, ბაგრატიონთა სახელმწიფო იზრდება."
+      "en": "Driven out of Kartli by the Arabs, Ashot I Bagrationi settles in Klarjeti and rebuilds the fortress of Artanuji. He is recognised as presiding prince of Iberia, and Byzantium makes him kuropalates. A Bagratid state grows here, out of the emir's reach.",
+      "ka": "არაბებისგან ქართლიდან განდევნილი აშოტ I ბაგრატიონი კლარჯეთში სახლდება და არტანუჯის ციხეს აღადგენს. ის ქართლის ერისმთავრად არის აღიარებული, ბიზანტია კი კურაპალატის ტიტულს ანიჭებს. აქ, ამირას მიუწვდომელ ადგილას, ბაგრატიონთა სახელმწიფო იზრდება."
      }
     },
     {
@@ -4032,8 +4002,8 @@
    "dur": 6.35,
    "read": 3.77,
    "title": {
-    "en": "1008: Bagrat III unites Abkhazia and Kartli",
-    "ka": "1008: ბაგრატ III აერთიანებს აფხაზეთსა და ქართლს"
+    "en": "1008: Bagrat III unites the Abkhazian kingdom and Kartli",
+    "ka": "1008: ბაგრატ III აერთიანებს აფხაზთა სამეფოსა და ქართლს"
    },
    "camera": [
     [
@@ -4088,8 +4058,8 @@
       "ka": "სურ. 18"
      },
      "lines": {
-      "en": "Bagrat III unites\nAbkhazia and Kartli.",
-      "ka": "ბაგრატ III აერთიანებს\nაფხაზეთსა და ქართლს."
+      "en": "Bagrat III unites\nthe Abkhazian kingdom\nand Kartli.",
+      "ka": "ბაგრატ III აერთიანებს\nაფხაზთა სამეფოსა\nდა ქართლს."
      }
     },
     {
@@ -4213,7 +4183,7 @@
    "dur": 8.02,
    "read": 2.34,
    "title": {
-    "en": "1021: Basil II defeats Giorgi I at Shirimni",
+    "en": "1021: Basil II beats Giorgi I at Shirimni",
     "ka": "1021: ბასილი II ამარცხებს გიორგი I-ს შირიმნთან"
    },
    "camera": [
@@ -4538,7 +4508,7 @@
      "at": 0.8,
      "text": {
       "en": "On his first Caucasus campaign the Seljuk sultan Alp Arslan raids Trialeti and Javakheti and takes Akhalkalaki after three days of fighting. He forces a marriage alliance on Bagrat IV, then captures Ani.",
-      "ka": "კავკასიაში პირველი ლაშქრობისას სელჩუკთა სულთანი ალფ-არსლანი თრიალეთსა და ჯავახეთს არბევს და სამდღიანი ბრძოლის შემდეგ ახალქალაქს იღებს. ბაგრატ IV-ს დაქორწინებით კავშირს აიძულებს, შემდეგ ანისს იღებს."
+      "ka": "კავკასიაში პირველი ლაშქრობისას სელჩუკთა სულთანი ალფ-არსლანი თრიალეთსა და ჯავახეთს არბევს და სამდღიანი ბრძოლის შემდეგ ახალქალაქს იღებს. ბაგრატ IV-ს საქორწინო კავშირს აიძულებს, შემდეგ ანისს იღებს."
      }
     },
     {
@@ -4690,7 +4660,7 @@
    "dur": 7.55,
    "read": 1.25,
    "title": {
-    "en": "c. 1068: Alp Arslan overruns Kartli, gives away Tbilisi",
+    "en": "c. 1068: Alp Arslan overruns Kartli",
     "ka": "დაახ. 1068: ალფ-არსლანი აოხრებს ქართლს"
    },
    "camera": [
@@ -4934,7 +4904,7 @@
     "ka": "1080"
    },
    "dur": 6.65,
-   "read": 4.02,
+   "read": 4.65,
    "title": {
     "en": "1080: The Great Turkish Invasion begins",
     "ka": "1080: იწყება დიდი თურქობა"
@@ -5001,7 +4971,7 @@
      "at": 0.8,
      "text": {
       "en": "After Emir Ahmad routs Giorgi II, Turkmen bands pour over south-western and central Georgia. They burn Kutaisi and Artanuji on the same day and stay until the snow. They come back every year: the Great Turkish Invasion.",
-      "ka": "მას შემდეგ, რაც ამირა აჰმადი გიორგი II-ს ამარცხებს, თურქმანთა რაზმები სამხრეთ-დასავლეთ და შუა საქართველოს ფარავს. ერთ დღეს წვავენ ქუთაისსა და არტანუჯს და თოვლამდე რჩებიან. ყოველ წელს ბრუნდებიან: ეს არის დიდი თურქობა."
+      "ka": "მას შემდეგ, რაც ამირა აჰმადი გიორგი II-ს ამარცხებს, თურქმანთა რაზმები სამხრეთ-დასავლეთ და შუა საქართველოს ფარავენ. ერთსა და იმავე დღეს წვავენ ქუთაისსა და არტანუჯს და თოვლამდე რჩებიან. ყოველ წელს ბრუნდებიან: ეს არის დიდი თურქობა."
      }
     },
     {
@@ -5144,7 +5114,7 @@
      "dy": -150,
      "text": {
       "en": "Kutaisi and Artanuji\nburned the same day",
-      "ka": "ქუთაისი და არტანუჯი\nერთ დღეს დაიწვა"
+      "ka": "ქუთაისი და არტანუჯი\nერთსა და იმავე დღეს დაიწვა"
      },
      "size": 50,
      "ang": -3
@@ -5162,7 +5132,7 @@
     "ka": "დაახ. 1099"
    },
    "dur": 5.6,
-   "read": 3.51,
+   "read": 3.82,
    "title": {
     "en": "c. 1099: David IV stops paying the Seljuks",
     "ka": "დაახ. 1099: დავით IV აღარ უხდის ხარკს სელჩუკებს"
@@ -5232,8 +5202,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "David IV, crowned in 1089 at about sixteen, stops paying the yearly tribute to the Seljuk sultan while the First Crusade keeps the Seljuks busy. Turkmen can no longer winter in Kartli.",
-      "ka": "დავით IV, 1089 წელს დაახლოებით თექვსმეტი წლის ასაკში გამეფებული, სელჩუკთა სულთანს ყოველწლიურ ხარკს აღარ უხდის, სანამ პირველი ჯვაროსნული ლაშქრობა სელჩუკებს ართმევს ძალას. თურქმანები ქართლში ვეღარ იზამთრებენ."
+      "en": "David IV the Builder, crowned in 1089 at about sixteen, stops paying the yearly tribute to the Seljuk sultan while the First Crusade keeps the Seljuks busy. Turkmen can no longer winter in Kartli.",
+      "ka": "დავით IV აღმაშენებელი, 1089 წელს დაახლოებით თექვსმეტი წლის ასაკში გამეფებული, სელჩუკთა სულთანს ყოველწლიურ ხარკს აღარ უხდის, როცა პირველი ჯვაროსნული ლაშქრობა სელჩუკებს ხელს უკრავს. თურქმანები ქართლში ვეღარ იზამთრებენ."
      }
     },
     {
@@ -5303,10 +5273,10 @@
     "ka": "1104"
    },
    "dur": 6.25,
-   "read": 2.55,
+   "read": 2.91,
    "title": {
-    "en": "1104: Battle of Ertsukhi",
-    "ka": "1104: ერწუხის ბრძოლა: კახეთი და ჰერეთი შემოიერთეს"
+    "en": "1104: Battle of Ertsukhi: Kakheti and Hereti join the kingdom",
+    "ka": "1104: ერწუხის ბრძოლა: კახეთი და ჰერეთი სამეფოს შეუერთდა"
    },
    "camera": [
     [
@@ -5362,15 +5332,15 @@
      },
      "lines": {
       "en": "Battle of Ertsukhi:\nKakheti and Hereti\njoin the kingdom.",
-      "ka": "ერწუხის ბრძოლა:\nკახეთი და ჰერეთი\nშემოიერთეს."
+      "ka": "ერწუხის ბრძოლა:\nკახეთი და ჰერეთი\nსამეფოს შეუერთდა."
      }
     },
     {
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "David IV fights in the front line and routs the army of the atabeg of Ganja and his Kakhetian allies. Kakheti and Hereti join the kingdom. By 1105 Georgia's provinces are reunited.",
-      "ka": "დავით IV წინა რიგში იბრძვის და ამარცხებს განჯის ათაბაგისა და მისი კახელი მოკავშირეების ჯარს. კახეთი და ჰერეთი სამეფოს უერთდება. 1105 წლისთვის საქართველოს კუთხეები კვლავ გაერთიანებულია."
+      "en": "David IV fights in the front line and routs the army of the atabeg of Ganja and his Kakhetian allies. Kakheti and Hereti join the kingdom. By 1105 most of Georgia's provinces are reunited.",
+      "ka": "დავით IV წინა რიგში იბრძვის და ამარცხებს განჯის ათაბაგისა და მისი კახელი მოკავშირეების ჯარს. კახეთი და ჰერეთი სამეფოს უერთდება. 1105 წლისთვის საქართველოს კუთხეების უმეტესობა კვლავ გაერთიანებულია."
      }
     },
     {
@@ -5518,7 +5488,7 @@
    "dur": 7.83,
    "read": 1.57,
    "title": {
-    "en": "12 Aug 1121: Battle of Didgori",
+    "en": "12 Aug 1121: Battle of Didgori. David IV beats the Seljuk coalition",
     "ka": "12 აგვ. 1121: დიდგორის ბრძოლა. დავით IV ამარცხებს სელჩუკთა კოალიციას"
    },
    "camera": [
@@ -5777,7 +5747,7 @@
    "dur": 6.25,
    "read": 0.99,
    "title": {
-    "en": "1122: David IV takes Tbilisi",
+    "en": "1122: David IV takes Tbilisi and makes it the capital",
     "ka": "1122: დავით IV იღებს თბილისს და დედაქალაქად აქცევს"
    },
    "camera": [
@@ -5913,7 +5883,7 @@
      "dy": -150,
      "text": {
       "en": "an emirate for\nabout 400 years",
-      "ka": "თითქმის 400 წელი\nსაამირო იყო"
+      "ka": "დაახლოებით 400 წელი\nსაამირო იყო"
      },
      "size": 50,
      "ang": -3
@@ -6002,7 +5972,7 @@
      "at": 0.8,
      "text": {
       "en": "Invited by Ani's Armenian notables, David IV marches from his summer camp and takes the old Armenian capital from its Shaddadid emir in three days. The gain is brief: Ani goes back to the emirs about 1126.",
-      "ka": "ანისის სომეხი დიდებულების მოწვევით დავით IV საზაფხულო ბანაკიდან მოდის და სომხეთის ძველ დედაქალაქს შადადიან ამირას სამ დღეში ართმევს. მოგება ხანმოკლეა: დაახლოებით 1126 წელს ანისი ამირებს უბრუნდება."
+      "ka": "ანისის სომეხი დიდებულების მოწვევით დავით IV საზაფხულო ბანაკიდან მოდის და სომხეთის ძველ დედაქალაქს შადადიან ამირას სამ დღეში ართმევს. ეს მონაპოვარი ხანმოკლეა: დაახლოებით 1126 წელს ანისი ამირებს უბრუნდება."
      }
     },
     {
@@ -6077,7 +6047,7 @@
    "dur": 5.6,
    "read": 1.4,
    "title": {
-    "en": "c. 1195: Battle of Shamkor",
+    "en": "c. 1195: Battle of Shamkor: Tamar's army wins",
     "ka": "დაახ. 1195: შამქორის ბრძოლა: თამარის ჯარი იმარჯვებს"
    },
    "camera": [
@@ -6146,7 +6116,7 @@
      "at": 0.8,
      "text": {
       "en": "Queen Tamar's army under David Soslan defeats Abu Bakr, the Eldiguzid atabeg of Azerbaijan, at Shamkor. Ganja surrenders without a fight. The gains are short-lived.",
-      "ka": "თამარის ჯარი დავით სოსლანის სარდლობით შამქორთან ამარცხებს აზერბაიჯანის ელდიგუზიან ათაბაგს, აბუ ბაქრს. განჯა უბრძოლველად ნებდება. მოპოვებული ხანმოკლე აღმოჩნდა."
+      "ka": "თამარის ჯარი დავით სოსლანის სარდლობით შამქორთან ამარცხებს აზერბაიჯანის ელდიგუზიან ათაბაგს, აბუ ბაქრს. განჯა უბრძოლველად ნებდება. მონაპოვარი ხანმოკლე აღმოჩნდება."
      }
     },
     {
@@ -6175,7 +6145,7 @@
     {
      "kind": "piece",
      "at": 2.15,
-     "name": "queen",
+     "name": "king",
      "ll": [
       46.0189,
       40.8297
@@ -6184,8 +6154,8 @@
      "dy": 20,
      "scale": 0.62,
      "label": {
-      "en": "Queen Tamar",
-      "ka": "თამარ მეფე"
+      "en": "David Soslan",
+      "ka": "დავით სოსლანი"
      }
     },
     {
@@ -6216,10 +6186,10 @@
     "en": "c. 1202",
     "ka": "დაახ. 1202"
    },
-   "dur": 6.65,
-   "read": 2.27,
+   "dur": 7.15,
+   "read": 1.77,
    "title": {
-    "en": "c. 1202: Battle of Basiani",
+    "en": "c. 1202: Battle of Basiani: Tamar's army routs the Sultan of Rum",
     "ka": "დაახ. 1202: ბასიანის ბრძოლა: თამარის ჯარი ამარცხებს რუმის სულთანს"
    },
    "camera": [
@@ -6241,7 +6211,7 @@
      }
     ],
     [
-     6.65,
+     7.15,
      {
       "fit": [
        39.93,
@@ -6380,27 +6350,44 @@
      "at": 3.75,
      "name": "queen",
      "ll": [
-      41.6756,
-      39.9797
+      43.284,
+      41.381
      ],
-     "dx": 250,
-     "dy": 20,
+     "dx": 0,
+     "dy": -135,
      "scale": 0.62,
      "label": {
       "en": "Queen Tamar",
       "ka": "თამარ მეფე"
-     }
+     },
+     "near": true
     },
     {
      "kind": "piece",
      "at": 4.25,
-     "name": "sultan",
+     "name": "king",
      "ll": [
       41.6756,
       39.9797
      ],
      "dx": 480,
      "dy": 60,
+     "scale": 0.62,
+     "label": {
+      "en": "David Soslan",
+      "ka": "დავით სოსლანი"
+     }
+    },
+    {
+     "kind": "piece",
+     "at": 4.75,
+     "name": "sultan",
+     "ll": [
+      41.6756,
+      39.9797
+     ],
+     "dx": 710,
+     "dy": 100,
      "scale": 0.62,
      "label": {
       "en": "Rukn ad-Din",
@@ -6419,8 +6406,8 @@
     "en": "c. 1204",
     "ka": "დაახ. 1204"
    },
-   "dur": 7.23,
-   "read": 1.69,
+   "dur": 5.85,
+   "read": 3.07,
    "title": {
     "en": "c. 1204: Tamar helps found the Empire of Trebizond",
     "ka": "დაახ. 1204: თამარის დახმარებით იქმნება ტრაპიზონის იმპერია"
@@ -6430,10 +6417,10 @@
      1.1,
      {
       "fit": [
-       34.7,
-       39.923,
-       43.15,
-       44.425
+       38.661,
+       39.968,
+       43.761,
+       44.469
       ],
       "area": [
        760,
@@ -6444,13 +6431,13 @@
      }
     ],
     [
-     7.23,
+     5.85,
      {
       "fit": [
-       34.7,
-       39.923,
-       43.15,
-       44.425
+       38.661,
+       39.968,
+       43.761,
+       44.469
       ],
       "area": [
        760,
@@ -6491,7 +6478,7 @@
      "at": 0.8,
      "text": {
       "en": "A Georgian force sent by Queen Tamar takes the Black Sea coast around Trebizond from Byzantium and puts her young Komnenos relatives, Alexios and David, in power. A friendly buffer state is born.",
-      "ka": "თამარის მიერ გაგზავნილი ქართული ჯარი ბიზანტიას ტრაპიზონის სანაპიროს ართმევს და იქ თამარის ახალგაზრდა ნათესავებს, ალექსი და დავით კომნენოსებს, სვამს. იბადება მოკავშირე სახელმწიფო."
+      "ka": "თამარის მიერ გაგზავნილი ქართული ჯარი ბიზანტიას ტრაპიზონის სანაპიროს ართმევს და იქ თამარის ახალგაზრდა ნათესავებს, ალექსი და დავით კომნენოსებს, სვამს. იბადება მეგობრული ბუფერული სახელმწიფო."
      }
     },
     {
@@ -6533,25 +6520,13 @@
       [
        39.7225,
        41.005
-      ],
-      [
-       38.3894,
-       40.9153
-      ],
-      [
-       36.3336,
-       41.2903
-      ],
-      [
-       35.1511,
-       42.0267
       ]
      ],
      "arrow": true,
      "style": "sweep",
      "w": 30,
      "head": 46,
-     "dur": 1.58,
+     "dur": 1.0,
      "label": {
       "en": "route inferred",
       "ka": "გზა სავარაუდოა"
@@ -6576,28 +6551,16 @@
       [
        39.7225,
        41.005
-      ],
-      [
-       38.3894,
-       40.9153
-      ],
-      [
-       36.3336,
-       41.2903
-      ],
-      [
-       35.1511,
-       42.0267
       ]
      ],
-     "dur": 1.58,
+     "dur": 1.0,
      "head": 46,
      "arrow": true,
      "scale": 0.8
     },
     {
      "kind": "castle",
-     "at": 3.58,
+     "at": 3.0,
      "ll": [
       39.7225,
       41.005
@@ -6608,57 +6571,16 @@
     },
     {
      "kind": "tag",
-     "at": 4.23,
+     "at": 3.65,
      "ll": [
       39.7225,
       41.005
      ],
-     "dx": -84,
-     "dy": -10,
+     "dx": 18,
+     "dy": 40,
      "text": {
       "en": "Trebizond",
       "ka": "ტრაპიზონი"
-     },
-     "align": "right"
-    },
-    {
-     "kind": "dot",
-     "at": 4.53,
-     "ll": [
-      35.15,
-      42.03
-     ],
-     "r": 6
-    },
-    {
-     "kind": "tag",
-     "at": 4.63,
-     "ll": [
-      35.15,
-      42.03
-     ],
-     "dx": 16,
-     "dy": 26,
-     "text": {
-      "en": "Sinope",
-      "ka": "სინოპი"
-     },
-     "size": 22
-    },
-    {
-     "kind": "piece",
-     "at": 4.83,
-     "name": "queen",
-     "ll": [
-      39.7225,
-      41.005
-     ],
-     "dx": -250,
-     "dy": 20,
-     "scale": 0.62,
-     "label": {
-      "en": "Queen Tamar",
-      "ka": "თამარ მეფე"
      }
     }
    ],
@@ -6902,7 +6824,7 @@
    "dur": 7.31,
    "read": 1.37,
    "title": {
-    "en": "c. 1225: Jalal al-Din wins Garni, sacks Tbilisi",
+    "en": "c. 1225: Jalal al-Din wins at Garni, then sacks Tbilisi",
     "ka": "დაახ. 1225: ჯალალ ედ-დინი იმარჯვებს გარნისთან, აოხრებს თბილისს"
    },
    "camera": [
@@ -7136,7 +7058,7 @@
    "dur": 7.63,
    "read": 1.53,
    "title": {
-    "en": "c. 1236: Mongols conquer eastern Georgia",
+    "en": "c. 1236: The Mongols conquer eastern Georgia",
     "ka": "დაახ. 1236: მონღოლები იპყრობენ აღმოსავლეთ საქართველოს"
    },
    "camera": [
@@ -7376,7 +7298,7 @@
      "dy": -150,
      "text": {
       "en": "Queen Rusudan\nflees to Kutaisi",
-      "ka": "რუსუდან დედოფალი\nქუთაისში გარბის"
+      "ka": "რუსუდან მეფე\nქუთაისში გარბის"
      },
      "size": 50,
      "ang": -3
@@ -7411,7 +7333,7 @@
    "dur": 6.95,
    "read": 2.69,
    "title": {
-    "en": "c. 1259: Kingdom splits along the Likhi range",
+    "en": "c. 1259: The kingdom splits in two",
     "ka": "დაახ. 1259: სამეფო ორად იყოფა"
    },
    "camera": [
@@ -7618,7 +7540,7 @@
     "ka": "1329"
    },
    "dur": 7.95,
-   "read": 0.54,
+   "read": 1.16,
    "title": {
     "en": "1329: George V the Brilliant reunites Georgia",
     "ka": "1329: გიორგი V ბრწყინვალე აერთიანებს საქართველოს"
@@ -7685,7 +7607,7 @@
      "at": 0.8,
      "text": {
       "en": "As the Mongol Il-Khanate falls apart, George V takes Kutaisi and removes the western king. By 1334 Samtskhe is back under the crown, and he stops paying tribute to the Mongols.",
-      "ka": "როცა მონღოლთა ილხანთა სახელმწიფო იშლება, გიორგი V ქუთაისს იღებს და დასავლეთის მეფეს ტახტიდან აგდებს. 1334 წლისთვის სამცხეც გვირგვინს უბრუნდება და მონღოლებს ხარკს აღარ უხდის."
+      "ka": "როცა მონღოლთა ილხანთა სახელმწიფო იშლება, გიორგი V ქუთაისს იღებს და დასავლეთის მეფეს ტახტიდან აგდებს. 1334 წლისთვის სამცხეც გვირგვინს უბრუნდება, გიორგი V კი მონღოლებს ხარკს აღარ უხდის."
      }
     },
     {
@@ -7836,7 +7758,7 @@
    "dur": 5.6,
    "read": 1.95,
    "title": {
-    "en": "c. 1347: Black Death reaches Georgia",
+    "en": "c. 1347: The Black Death reaches Georgia",
     "ka": "დაახ. 1347: შავი ჭირი საქართველოში"
    },
    "camera": [
@@ -7971,7 +7893,7 @@
    "dur": 7.25,
    "read": 2.8,
    "title": {
-    "en": "c. 1386: Timur sacks Tbilisi, captures the king",
+    "en": "c. 1386: Timur sacks Tbilisi and takes the king",
     "ka": "დაახ. 1386: თემურლენგი აოხრებს თბილისს, ატყვევებს მეფეს"
    },
    "camera": [
@@ -8184,7 +8106,7 @@
    "dur": 6.75,
    "read": 1.69,
    "title": {
-    "en": "c. 1490: United Georgia formally breaks up",
+    "en": "c. 1490: United Georgia breaks up",
     "ka": "დაახ. 1490: ერთიანი საქართველო იშლება"
    },
    "camera": [
@@ -8382,8 +8304,8 @@
    "dur": 6.55,
    "read": 1.89,
    "title": {
-    "en": "29 May 1555: Peace of Amasya splits Georgia east-west",
-    "ka": "29 მაი. 1555: ამასიის ზავი: დასავლეთი ოსმალეთს, აღმოსავლეთი ირანს"
+    "en": "29 May 1555: Peace of Amasya: west in the Ottoman sphere, east in Iran's",
+    "ka": "29 მაი. 1555: ამასიის ზავი: დასავლეთი ოსმალეთის, აღმოსავლეთი ირანის გავლენის ქვეშ"
    },
    "camera": [
     [
@@ -8442,8 +8364,8 @@
       "ka": "სურ. 39"
      },
      "lines": {
-      "en": "Peace of Amasya:\nOttomans take the west,\nIran the east.",
-      "ka": "ამასიის ზავი:\nდასავლეთი ოსმალეთს,\nაღმოსავლეთი ირანს."
+      "en": "Peace of Amasya:\nwest in the Ottoman sphere,\neast in Iran's.",
+      "ka": "ამასიის ზავი:\nდასავლეთი ოსმალეთის,\nაღმოსავლეთი ირანის\nგავლენის ქვეშ."
      }
     },
     {
@@ -8617,7 +8539,7 @@
    "dur": 6.15,
    "read": 3.01,
    "title": {
-    "en": "9 Aug 1578: Ottomans win at Cildir, occupy Tbilisi",
+    "en": "9 Aug 1578: Ottomans win at Cildir and occupy Tbilisi",
     "ka": "9 აგვ. 1578: ოსმალები იმარჯვებენ ჩილდირთან, იკავებენ თბილისს"
    },
    "camera": [
@@ -8686,7 +8608,7 @@
      "at": 0.8,
      "text": {
       "en": "An Ottoman army under Lala Mustafa Pasha defeats a Safavid force by Lake Cildir. Samtskhe is annexed and cut into Ottoman districts. The army goes on to occupy Tbilisi and march east to Shirvan.",
-      "ka": "ლალა მუსტაფა ფაშას ოსმალური ჯარი ჩილდირის ტბასთან ყიზილბაშთა ჯარს ამარცხებს. სამცხე ოსმალეთს უერთდება და სანჯაყებად იყოფა. ჯარი შემდეგ თბილისს იკავებს და აღმოსავლეთით, შირვანისკენ მიდის."
+      "ka": "ლალა მუსტაფა ფაშას ოსმალური ჯარი ჩილდირის ტბასთან ყიზილბაშთა ჯარს ამარცხებს. ოსმალეთი სამცხეს იერთებს და სანჯაყებად ყოფს. ჯარი შემდეგ თბილისს იკავებს და აღმოსავლეთით, შირვანისკენ მიდის."
      }
     },
     {
@@ -8800,7 +8722,7 @@
     {
      "kind": "piece",
      "at": 3.75,
-     "name": "sultan",
+     "name": "officer",
      "ll": [
       43.2553,
       41.0425
@@ -8828,7 +8750,7 @@
    "dur": 7.25,
    "read": 1.67,
    "title": {
-    "en": "c. 1614: Shah Abbas I devastates and deports Kakheti",
+    "en": "c. 1614: Shah Abbas I devastates Kakheti",
     "ka": "დაახ. 1614: შაჰ-აბასი I აოხრებს კახეთს"
    },
    "camera": [
@@ -9057,7 +8979,7 @@
    "dur": 6.25,
    "read": 1.47,
    "title": {
-    "en": "c. 1624: Queen Ketevan of Kakheti tortured to death",
+    "en": "c. 1624: Queen Ketevan is tortured to death in Iran",
     "ka": "დაახ. 1624: ქეთევან დედოფალი ირანში აწამეს"
    },
    "camera": [
@@ -9158,8 +9080,8 @@
      "dy": 30,
      "align": "center",
      "text": {
-      "en": "Shiraz, 1,510 km ↘",
-      "ka": "შირაზი, 1510 კმ ↘"
+      "en": "Iran ↘",
+      "ka": "ირანი ↘"
      }
     },
     {
@@ -9229,7 +9151,7 @@
     "ka": "25 მარ. 1625"
    },
    "dur": 5.6,
-   "read": 3.32,
+   "read": 3.56,
    "title": {
     "en": "25 Mar 1625: Saakadze destroys a Safavid army at Martqopi",
     "ka": "25 მარ. 1625: სააკაძე ანადგურებს ყიზილბაშთა ჯარს მარტყოფთან"
@@ -9299,8 +9221,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "Giorgi Saakadze, until now in Shah Abbas's service, turns on the Safavid army camped near Martqopi. With Zurab of Aragvi he kills its commander and destroys it. Kartli and Kakheti rise in revolt.",
-      "ka": "გიორგი სააკაძე, აქამდე შაჰ-აბასის სამსახურში მყოფი, მარტყოფთან დაბანაკებულ ყიზილბაშთა ჯარს უტევს. არაგვის ერისთავ ზურაბთან ერთად სარდალს კლავს და ჯარს ანადგურებს. ქართლი და კახეთი აჯანყდება."
+      "en": "Giorgi Saakadze, until now in Shah Abbas's service, turns on the Safavid army camped near Martqopi. He kills its commander, and with Zurab of Aragvi destroys the army. Kartli and Kakheti rise in revolt.",
+      "ka": "გიორგი სააკაძე, აქამდე შაჰ-აბასის სამსახურში მყოფი, მარტყოფთან დაბანაკებულ ყიზილბაშთა ჯარს უტევს. სარდალს თავად კლავს და არაგვის ერისთავ ზურაბთან ერთად ჯარს ანადგურებს. ქართლი და კახეთი აჯანყდება."
      }
     },
     {
@@ -9355,9 +9277,9 @@
     "ka": "დაახ. 1625"
    },
    "dur": 7.05,
-   "read": 3.0,
+   "read": 3.31,
    "title": {
-    "en": "c. 1625: Costly battle of Marabda ends the revolt",
+    "en": "c. 1625: Heavy defeat at Marabda",
     "ka": "დაახ. 1625: მძიმე მარცხი მარაბდასთან"
    },
    "camera": [
@@ -9425,8 +9347,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "A new Safavid army camps at Marabda. Against Saakadze's advice, the Georgians under Teimuraz I come down from the Kojori heights, break its lines, then are routed by reinforcements. About 10,000 men are lost.",
-      "ka": "მარაბდაზე ახალი ყიზილბაშური ჯარი დგება. სააკაძის რჩევის საწინააღმდეგოდ ქართველები თეიმურაზ I-ის მეთაურობით კოჯრის სიმაღლეებიდან ეშვებიან, მტრის რიგებს არღვევენ, მაგრამ შემდეგ მაშველი ჯარი მათ ამარცხებს. დაახლოებით 10 000 კაცი დაიღუპა."
+      "en": "A new Safavid army camps at Marabda. Against Saakadze's advice, the Georgians under Teimuraz I come down from the Kojori heights, break its lines, then are routed by reinforcements. Georgia loses about 10,000 men.",
+      "ka": "მარაბდაზე ახალი ყიზილბაშური ჯარი დგება. სააკაძის რჩევის საწინააღმდეგოდ ქართველები თეიმურაზ I-ის მეთაურობით კოჯრის სიმაღლეებიდან ეშვებიან, მტრის რიგებს არღვევენ, მაგრამ შემდეგ მაშველი ჯარი მათ ამარცხებს. ქართველებმა დაახლოებით 10 000 კაცი დაკარგეს."
      }
     },
     {
@@ -9539,8 +9461,8 @@
      "dx": 60,
      "dy": -150,
      "text": {
-      "en": "about 10,000\nmen lost",
-      "ka": "დაიღუპა\nდაახლ. 10 000"
+      "en": "Georgia loses\nabout 10,000 men",
+      "ka": "ქართველებმა\nდაახლ. 10 000\nკაცი დაკარგეს"
      },
      "size": 50,
      "ang": -3
@@ -9558,9 +9480,9 @@
     "ka": "1659"
    },
    "dur": 5.6,
-   "read": 2.84,
+   "read": 3.2,
    "title": {
-    "en": "1659: Bakhtrioni uprising drives Turkmen settlers from Kakheti",
+    "en": "1659: Bakhtrioni uprising drives out the Turkmen settlers",
     "ka": "1659: ბახტრიონის აჯანყება: თურქმანები გააძევეს"
    },
    "camera": [
@@ -9625,7 +9547,7 @@
      "at": 0.8,
      "text": {
       "en": "Kakhetians and highlanders from Tusheti, Pshavi and Khevsureti rise against the Safavid plan to settle Turkmen nomads in Kakheti. They storm the garrison fortress of Bakhtrioni and drive the settlers out.",
-      "ka": "კახელები და თუშეთის, ფშავისა და ხევსურეთის მთიელები აჯანყდებიან სეფიანთა გეგმის წინააღმდეგ, კახეთში თურქმანი მომთაბარეები ჩაესახლებინათ. ისინი ბახტრიონის ციხეს შტურმით იღებენ და მოსახლეებს აძევებენ."
+      "ka": "კახელები და თუშეთის, ფშავისა და ხევსურეთის მთიელები აჯანყდებიან სეფიანთა გეგმის წინააღმდეგ, რომლითაც კახეთში თურქმანი მომთაბარეები უნდა ჩაესახლებინათ. ისინი ბახტრიონის ციხეს შტურმით იღებენ და თურქმანებს აძევებენ."
      }
     },
     {
@@ -9684,7 +9606,7 @@
    "dur": 7.55,
    "read": 2.57,
    "title": {
-    "en": "c. 1722: Vakhtang VI's Russian gamble loses Kartli",
+    "en": "c. 1722: Vakhtang VI waits for Russia and loses Kartli",
     "ka": "დაახ. 1722: ვახტანგ VI რუსეთს ელოდება და ქართლს კარგავს"
    },
    "camera": [
@@ -9753,7 +9675,7 @@
      "at": 0.8,
      "text": {
       "en": "Vakhtang VI marches to Ganja to join Peter the Great's Persian campaign, but Peter turns back at Derbent. Abandoned, Vakhtang loses Tbilisi, first to a Kakhetian rival and then to the Ottomans, and goes into exile in Russia.",
-      "ka": "ვახტანგ VI ჯარით განჯაში მიდის, რათა პეტრე დიდის სპარსულ ლაშქრობას შეუერთდეს, მაგრამ პეტრე დერბენტიდან ბრუნდება. მარტო დარჩენილი ვახტანგი თბილისს ჯერ კახელ მეტოქესთან, შემდეგ ოსმალებთან კარგავს და რუსეთში მიდის."
+      "ka": "ვახტანგ VI ჯარით განჯაში მიდის, რათა პეტრე დიდის სპარსულ ლაშქრობას შეუერთდეს, მაგრამ პეტრე დერბენტიდან ბრუნდება. მარტო დარჩენილი ვახტანგი თბილისს ჯერ კახელ მეტოქესთან, შემდეგ ოსმალებთან კარგავს და რუსეთში ემიგრაციაში მიდის."
      }
     },
     {
@@ -9884,16 +9806,17 @@
      "at": 4.25,
      "name": "officer",
      "ll": [
-      46.3606,
-      40.6828
+      48.2889,
+      42.0578
      ],
-     "dx": 480,
-     "dy": 60,
+     "dx": 0,
+     "dy": -135,
      "scale": 0.62,
      "label": {
       "en": "Peter the Great",
       "ka": "პეტრე დიდი"
-     }
+     },
+     "near": true
     },
     {
      "kind": "note",
@@ -9903,7 +9826,7 @@
       40.6828
      ],
      "dx": 60,
-     "dy": -150,
+     "dy": 110,
      "text": {
       "en": "Peter turned back\nat Derbent",
       "ka": "პეტრე დერბენტიდან\nუკან გაბრუნდა"
@@ -10108,9 +10031,9 @@
     "ka": "24 ივლ. 1783"
    },
    "dur": 6.25,
-   "read": 2.86,
+   "read": 3.49,
    "title": {
-    "en": "24 Jul 1783: Treaty of Georgievsk: Russian protectorate over Kartli-Kakheti",
+    "en": "24 Jul 1783: Treaty of Georgievsk: Russian protection",
     "ka": "24 ივლ. 1783: გეორგიევსკის ტრაქტატი: რუსეთის მფარველობა"
    },
    "camera": [
@@ -10179,7 +10102,7 @@
      "at": 0.8,
      "text": {
       "en": "Envoys of Erekle II and Catherine II sign a treaty at the fortress of Georgievsk. Kartli-Kakheti leaves Persia's orbit and accepts Russian protection. In return Russia guarantees its land and its dynasty.",
-      "ka": "ერეკლე II-ისა და ეკატერინე II-ის ელჩები გეორგიევსკის ციხესიმაგრეში ტრაქტატს აწერენ ხელს. ქართლ-კახეთი ირანის გავლენას ტოვებს და რუსეთის მფარველობას იღებს. სანაცვლოდ რუსეთი მის მიწასა და დინასტიას იცავს."
+      "ka": "ერეკლე II-ისა და ეკატერინე II-ის ელჩები გეორგიევსკის ციხესიმაგრეში ტრაქტატს აწერენ ხელს. ქართლ-კახეთი ირანის გავლენას ტოვებს და რუსეთის მფარველობას იღებს. სანაცვლოდ რუსეთი მის ტერიტორიულ მთლიანობასა და დინასტიას აძლევს გარანტიას."
      }
     },
     {
@@ -10611,7 +10534,7 @@
    "dur": 8.55,
    "read": 0.87,
    "title": {
-    "en": "1801: Russia annexes Kartli-Kakheti, ends the monarchy",
+    "en": "1801: Russia annexes Kartli-Kakheti",
     "ka": "1801: რუსეთი იერთებს ქართლ-კახეთს"
    },
    "camera": [
@@ -10793,9 +10716,9 @@
     "ka": "დაახ. 1810"
    },
    "dur": 8.7,
-   "read": 0.0,
+   "read": 0.41,
    "title": {
-    "en": "c. 1810: Russia deposes Solomon II, annexes Imereti",
+    "en": "c. 1810: Russia annexes Imereti",
     "ka": "დაახ. 1810: რუსეთი იერთებს იმერეთს"
    },
    "camera": [
@@ -10864,7 +10787,7 @@
      "at": 0.8,
      "text": {
       "en": "The Russian commander Tormasov declares King Solomon II of Imereti deposed, and western Georgia's kingdom is absorbed into the Russian Empire. Guria, Mingrelia, Svaneti and Abkhazia follow by 1864.",
-      "ka": "რუსი სარდალი ტორმასოვი იმერეთის მეფე სოლომონ II-ს ტახტიდან გადაყენებულად აცხადებს და დასავლეთ საქართველოს სამეფო რუსეთის იმპერიას უერთდება. 1864 წლისთვის გურია, სამეგრელო, სვანეთი და აფხაზეთიც."
+      "ka": "რუსი სარდალი ტორმასოვი იმერეთის მეფე სოლომონ II-ს ტახტიდან გადაყენებულად აცხადებს და რუსეთის იმპერია დასავლეთ საქართველოს სამეფოს იერთებს. 1864 წლისთვის რუსეთი გურიას, სამეგრელოს, სვანეთსა და აფხაზეთსაც იერთებს."
      }
     },
     {
@@ -10973,10 +10896,10 @@
     "en": "14 Sep 1829",
     "ka": "14 სექ. 1829"
    },
-   "dur": 6.55,
-   "read": 2.61,
+   "dur": 6.05,
+   "read": 4.07,
    "title": {
-    "en": "14 Sep 1829: Treaty of Adrianople: Akhaltsikhe, Akhalkalaki, Poti",
+    "en": "14 Sep 1829: Treaty of Adrianople: Akhaltsikhe to Russia",
     "ka": "14 სექ. 1829: ადრიანოპოლის ზავი: ახალციხე რუსეთს"
    },
    "camera": [
@@ -10998,7 +10921,7 @@
      }
     ],
     [
-     6.55,
+     6.05,
      {
       "fit": [
        38.786,
@@ -11044,8 +10967,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "The treaty that ends the Russo-Turkish war of 1828-29 leaves Akhaltsikhe, the fort of Akhalkalaki and the coast down to Poti with Russia. The Ottomans recognise Russian rule over Kartli-Kakheti, Imereti, Mingrelia and Guria.",
-      "ka": "1828-29 წლების რუსეთ-ოსმალეთის ომის დამამთავრებელი ზავით ახალციხე, ახალქალაქის ციხე და სანაპირო ფოთამდე რუსეთს რჩება. ოსმალეთი რუსეთის მმართველობას ქართლ-კახეთზე, იმერეთზე, სამეგრელოსა და გურიაზე ცნობს."
+      "en": "The treaty that ends the Russo-Turkish war of 1828-29 leaves Akhaltsikhe, the fort of Akhalkalaki and the coast down to Poti and Fort St Nicholas with Russia. The Ottomans recognise Russian rule over Kartli-Kakheti, Imereti, Mingrelia and Guria.",
+      "ka": "1828-29 წლების რუსეთ-ოსმალეთის ომის დამამთავრებელი ზავით ახალციხე, ახალქალაქის ციხე და სანაპირო ფოთისა და წმ. ნიკოლოზის ციხის ჩათვლით რუსეთს რჩება. ოსმალეთი რუსეთის მმართველობას ქართლ-კახეთზე, იმერეთზე, სამეგრელოსა და გურიაზე ცნობს."
      }
     },
     {
@@ -11074,7 +10997,7 @@
       41.645
      ],
      "dx": 0,
-     "dy": -32,
+     "dy": 30,
      "align": "center",
      "text": {
       "en": "← signed at Edirne, 1,360 km",
@@ -11082,25 +11005,22 @@
      }
     },
     {
-     "kind": "castle",
+     "kind": "dot",
      "at": 2.5,
      "ll": [
       42.9861,
       41.6389
-     ],
-     "mode": "take",
-     "fall": 0.7,
-     "scale": 0.55
+     ]
     },
     {
      "kind": "tag",
-     "at": 3.15,
+     "at": 2.65,
      "ll": [
       42.9861,
       41.6389
      ],
      "dx": 18,
-     "dy": 40,
+     "dy": 28,
      "text": {
       "en": "Akhaltsikhe",
       "ka": "ახალციხე"
@@ -11108,7 +11028,7 @@
     },
     {
      "kind": "piece",
-     "at": 3.45,
+     "at": 2.95,
      "name": "scroll",
      "ll": [
       42.9861,
@@ -11121,7 +11041,7 @@
     },
     {
      "kind": "stamp",
-     "at": 4.05,
+     "at": 3.5500000000000003,
      "ll": [
       42.9861,
       41.6389
@@ -11150,7 +11070,7 @@
    "dur": 6.95,
    "read": 1.97,
    "title": {
-    "en": "13 Jul 1878: Treaty of Berlin: Batumi and Adjara",
+    "en": "13 Jul 1878: Treaty of Berlin: Batumi to Russia",
     "ka": "13 ივლ. 1878: ბერლინის ტრაქტატი: ბათუმი რუსეთს"
    },
    "camera": [
@@ -11503,7 +11423,7 @@
    "dur": 6.95,
    "read": 1.73,
    "title": {
-    "en": "7 May 1920: Soviet Russia recognises Georgian independence",
+    "en": "7 May 1920: Soviet Russia recognises Georgia",
     "ka": "7 მაი. 1920: საბჭოთა რუსეთი ცნობს საქართველოს"
    },
    "camera": [
@@ -11572,7 +11492,7 @@
      "at": 0.8,
      "text": {
       "en": "In the Treaty of Moscow, Soviet Russia recognises Georgia's independence without conditions, promises not to interfere, and fixes the border from the Black Sea along the Psou river and the Caucasus watershed.",
-      "ka": "მოსკოვის ხელშეკრულებით საბჭოთა რუსეთი საქართველოს დამოუკიდებლობას უპირობოდ ცნობს, საშინაო საქმეებში ჩაურევლობას პირდება და საზღვარს ადგენს შავი ზღვიდან, მდინარე ფსოუსა და კავკასიონის წყალგამყოფზე."
+      "ka": "მოსკოვის ხელშეკრულებით საბჭოთა რუსეთი საქართველოს დამოუკიდებლობას უპირობოდ ცნობს, საშინაო საქმეებში ჩაურევლობას პირდება და საზღვარს ადგენს შავი ზღვიდან მდინარე ფსოუსა და კავკასიონის წყალგამყოფის გაყოლებით."
      }
     },
     {
@@ -11690,7 +11610,7 @@
    "dur": 7.35,
    "read": 2.07,
    "title": {
-    "en": "1921: Red Army invades; Tbilisi falls",
+    "en": "1921: The Red Army invades. Tbilisi falls",
     "ka": "1921: წითელი არმია შემოიჭრება. თბილისი ეცემა"
    },
    "camera": [
@@ -11928,7 +11848,7 @@
     "ka": "დაახ. 1921"
    },
    "dur": 7.15,
-   "read": 2.01,
+   "read": 3.69,
    "title": {
     "en": "c. 1921: Treaty of Kars fixes the southern border",
     "ka": "დაახ. 1921: ყარსის ხელშეკრულება სამხრეთ საზღვარს ადგენს"
@@ -11998,8 +11918,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "Turkey and the Soviet republics of the South Caucasus fix the border from Sarpi on the Black Sea. Turkey keeps Artvin and Ardahan. Batumi goes to Soviet Georgia, on condition that Adjara has autonomy.",
-      "ka": "თურქეთი და სამხრეთ კავკასიის საბჭოთა რესპუბლიკები საზღვარს ადგენენ შავ ზღვაზე მდებარე სარფიდან. ართვინი და არდაგანი თურქეთს რჩება. ბათუმი საბჭოთა საქართველოს გადაეცემა, აჭარის ავტონომიის პირობით."
+      "en": "Turkey and the Soviet republics of the South Caucasus fix the border from Sarpi on the Black Sea. Turkey gets Artvin and Ardahan, which its troops took in early 1921. Batumi stays with Soviet Georgia, on condition that Adjara has autonomy.",
+      "ka": "თურქეთი და სამხრეთ კავკასიის საბჭოთა რესპუბლიკები საზღვარს ადგენენ შავ ზღვაზე მდებარე სარფიდან. ართვინი და არდაგანი, რომლებიც თურქეთმა 1921 წლის დასაწყისში დაიკავა, თურქეთს გადაეცემა. ბათუმი საბჭოთა საქართველოს რჩება, აჭარის ავტონომიის პირობით."
      }
     },
     {
@@ -12160,7 +12080,7 @@
     "ka": "დაახ. 1924"
    },
    "dur": 6.75,
-   "read": 1.21,
+   "read": 1.11,
    "title": {
     "en": "c. 1924: August Uprising against Soviet rule",
     "ka": "დაახ. 1924: აგვისტოს აჯანყება საბჭოთა ხელისუფლების წინააღმდეგ"
@@ -12170,10 +12090,10 @@
      1.1,
      {
       "fit": [
-       40.732,
-       40.63,
-       45.832,
-       45.132
+       41.35,
+       40.39,
+       46.45,
+       44.892
       ],
       "area": [
        760,
@@ -12187,10 +12107,10 @@
      6.75,
      {
       "fit": [
-       40.732,
-       40.63,
-       45.832,
-       45.132
+       41.35,
+       40.39,
+       46.45,
+       44.892
       ],
       "area": [
        760,
@@ -12230,58 +12150,39 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "An armed national uprising against Soviet rule breaks out in late August 1924, first reported at Chiatura. It is crushed within days and followed by mass executions and deportations.",
-      "ka": "1924 წლის აგვისტოს ბოლოს საბჭოთა ხელისუფლების წინააღმდეგ შეიარაღებული ეროვნული აჯანყება იწყება, პირველად ჭიათურაში. რამდენიმე დღეში ახშობენ, რასაც მასობრივი დახვრეტები და გადასახლებები მოსდევს."
+      "en": "An armed national uprising against Soviet rule breaks out across Georgia in late August 1924. It is crushed within days and followed by mass executions and deportations.",
+      "ka": "1924 წლის აგვისტოს ბოლოს საბჭოთა ხელისუფლების წინააღმდეგ შეიარაღებული ეროვნული აჯანყება იწყება მთელ საქართველოში. რამდენიმე დღეში ახშობენ, რასაც მასობრივი დახვრეტები და გადასახლებები მოსდევს."
      }
     },
     {
      "kind": "dot",
      "at": 1.4,
      "ll": [
-      43.2819,
-      42.2903
+      43.9,
+      42.05
      ]
     },
     {
      "kind": "tag",
      "at": 1.5499999999999998,
      "ll": [
-      43.2819,
-      42.2903
+      43.9,
+      42.05
      ],
      "dx": 18,
      "dy": 28,
      "text": {
-      "en": "Chiatura",
-      "ka": "ჭიათურა"
+      "en": "across Georgia",
+      "ka": "მთელ საქართველოში"
      }
-    },
-    {
-     "kind": "army",
-     "at": 2.75,
-     "name": "riflemen",
-     "path": [
-      [
-       44.0,
-       41.9
-      ],
-      [
-       43.3,
-       42.29
-      ]
-     ],
-     "dur": 1.3,
-     "head": 26,
-     "arrow": true,
-     "scale": 0.8
     },
     {
      "kind": "piece",
      "at": 1.8499999999999999,
      "name": "crowd",
      "ll": [
-      43.2819,
-      42.2903
+      43.9,
+      42.05
      ],
      "dx": 0,
      "dy": -150,
@@ -12297,8 +12198,8 @@
      "kind": "note",
      "at": 4.05,
      "ll": [
-      43.2819,
-      42.2903
+      43.9,
+      42.05
      ],
      "dx": 60,
      "dy": -150,
@@ -12339,7 +12240,7 @@
    "dur": 6.75,
    "read": 1.45,
    "title": {
-    "en": "9 Apr 1989: Soviet troops crush Tbilisi demonstration",
+    "en": "9 Apr 1989: Soviet troops crush a rally in Tbilisi",
     "ka": "9 აპრ. 1989: საბჭოთა ჯარი არბევს აქციას თბილისში"
    },
    "camera": [
@@ -12434,25 +12335,6 @@
      }
     },
     {
-     "kind": "army",
-     "at": 2.75,
-     "name": "tank",
-     "path": [
-      [
-       44.95,
-       41.62
-      ],
-      [
-       44.8,
-       41.69
-      ]
-     ],
-     "dur": 1.3,
-     "head": 26,
-     "arrow": true,
-     "scale": 0.72
-    },
-    {
      "kind": "piece",
      "at": 1.8499999999999999,
      "name": "crowd",
@@ -12501,7 +12383,7 @@
    "dur": 5.6,
    "read": 7.57,
    "title": {
-    "en": "5 Jan 1991: South Ossetia war and Sochi ceasefire",
+    "en": "5 Jan 1991: War in the Tskhinvali region",
     "ka": "5 იან. 1991: ომი ცხინვალის რეგიონში"
    },
    "camera": [
@@ -12651,14 +12533,14 @@
    "year": 1991,
    "tier": "main",
    "yearLabel": {
-    "en": "31 Mar 1991",
-    "ka": "31 მარ. 1991"
+    "en": "9 Apr 1991",
+    "ka": "9 აპრ. 1991"
    },
    "dur": 6.35,
-   "read": 2.33,
+   "read": 3.05,
    "title": {
-    "en": "31 Mar 1991: Georgia restores independence",
-    "ka": "31 მარ. 1991: საქართველო აღადგენს დამოუკიდებლობას"
+    "en": "9 Apr 1991: Georgia restores its independence",
+    "ka": "9 აპრ. 1991: საქართველო აღადგენს დამოუკიდებლობას"
    },
    "camera": [
     [
@@ -12705,8 +12587,8 @@
       "ka": "1991"
      },
      "prefix": {
-      "en": "31 Mar",
-      "ka": "31 მარტი"
+      "en": "9 Apr",
+      "ka": "9 აპრილი"
      }
     },
     {
@@ -12725,8 +12607,8 @@
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "In a referendum about 99 percent of voters back independence. On 9 April 1991 the Supreme Council in Tbilisi adopts the Act of Restoration of Independence, built on the Act of 1918.",
-      "ka": "რეფერენდუმზე ამომრჩეველთა დაახლოებით 99 პროცენტი დამოუკიდებლობას უჭერს მხარს. 1991 წლის 9 აპრილს თბილისში უზენაესი საბჭო დამოუკიდებლობის აღდგენის აქტს იღებს, 1918 წლის აქტზე დაყრდნობით."
+      "en": "On 31 March 1991 about 99 percent of voters back independence in a referendum. On 9 April the Supreme Council in Tbilisi adopts the Act of Restoration of Independence, built on the Act of 1918.",
+      "ka": "1991 წლის 31 მარტის რეფერენდუმზე ამომრჩეველთა დაახლოებით 99 პროცენტი დამოუკიდებლობას უჭერს მხარს. 9 აპრილს თბილისში უზენაესი საბჭო დამოუკიდებლობის აღდგენის აქტს იღებს, 1918 წლის აქტზე დაყრდნობით."
      }
     },
     {
@@ -12831,7 +12713,7 @@
    "dur": 7.35,
    "read": 3.95,
    "title": {
-    "en": "1993: War in Abkhazia; Sukhumi falls",
+    "en": "1993: Russian-backed separatists take Sukhumi",
     "ka": "1993: რუსეთის მხარდაჭერით სეპარატისტები სოხუმს იღებენ"
    },
    "camera": [
@@ -13055,7 +12937,7 @@
    "dur": 5.6,
    "read": 2.26,
    "title": {
-    "en": "2003: Rose Revolution ousts Shevardnadze",
+    "en": "2003: Rose Revolution: Shevardnadze resigns",
     "ka": "2003: ვარდების რევოლუცია: შევარდნაძე გადადგა"
    },
    "camera": [
@@ -13192,7 +13074,7 @@
    "dur": 5.75,
    "read": 1.49,
    "title": {
-    "en": "2004: Adjara returns to central control",
+    "en": "2004: Adjara returns to central rule",
     "ka": "2004: აჭარა ცენტრალურ ხელისუფლებას უბრუნდება"
    },
    "camera": [
@@ -13345,7 +13227,7 @@
    "dur": 8.35,
    "read": 2.49,
    "title": {
-    "en": "2008: August 2008 Russo-Georgian war",
+    "en": "2008: August 2008: Russia invades",
     "ka": "2008: 2008 წლის აგვისტო: რუსეთი შემოიჭრა"
    },
    "camera": [
@@ -13627,10 +13509,10 @@
     "ka": "2024"
    },
    "dur": 7.15,
-   "read": 3.21,
+   "read": 3.52,
    "title": {
-    "en": "2024: EU candidate status, then accession frozen",
-    "ka": "2024: ევროკავშირის კანდიდატი 2023 წელს. პროცესი შეჩერდა 2024 წელს"
+    "en": "2024: EU candidate in 2023. Opening of talks shelved in 2024",
+    "ka": "2024: ევროკავშირის კანდიდატი 2023 წელს. მოლაპარაკებების დაწყება გადაიდო 2024 წელს"
    },
    "camera": [
     [
@@ -13685,16 +13567,16 @@
       "ka": "სურ. 66"
      },
      "lines": {
-      "en": "EU candidate in 2023.\nTalks put on hold\nin 2024.",
-      "ka": "ევროკავშირის კანდიდატი\n2023 წელს. პროცესი\nშეჩერდა 2024 წელს."
+      "en": "EU candidate in 2023.\nOpening of talks\nshelved in 2024.",
+      "ka": "ევროკავშირის კანდიდატი\n2023 წელს. მოლაპარაკებების\nდაწყება გადაიდო 2024 წელს."
      }
     },
     {
      "kind": "caption",
      "at": 0.8,
      "text": {
-      "en": "In December 2023 the EU makes Georgia a candidate. In November 2024, after a disputed election, the government puts accession talks off until the end of 2028. Protests on Rustaveli Avenue begin and are still going two years later.",
-      "ka": "2023 წლის დეკემბერში ევროკავშირი საქართველოს კანდიდატის სტატუსს ანიჭებს. 2024 წლის ნოემბერში, სადავო არჩევნების შემდეგ, მთავრობა გაწევრიანების მოლაპარაკებებს 2028 წლის ბოლომდე დებს. რუსთაველზე აქციები იწყება და ორი წლის შემდეგაც გრძელდება."
+      "en": "In December 2023 the EU makes Georgia a candidate. In November 2024, after a disputed election, the government puts off opening accession talks until the end of 2028. Protests on Rustaveli Avenue begin and are still going two years later.",
+      "ka": "2023 წლის დეკემბერში ევროკავშირი საქართველოს კანდიდატის სტატუსს ანიჭებს. 2024 წლის ნოემბერში, სადავო არჩევნების შემდეგ, მთავრობა გაწევრიანების მოლაპარაკებების დაწყების საკითხს 2028 წლის ბოლომდე გადადებს. რუსთაველზე აქციები იწყება და ორი წლის შემდეგაც გრძელდება."
      }
     },
     {

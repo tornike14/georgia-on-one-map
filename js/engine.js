@@ -160,6 +160,7 @@ function stampCanvas(text, lang, size, seed) {
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 const STAMP = "rgb(168,38,30)";
+const BARE_SKIP = { card: 1, caption: 1 };
 // the flag of Europe, from its official geometry: 2:3, twelve gold five-pointed stars, one point up, at the clock hours on a
 // circle of radius h/3; each star's points lie on a circle of radius h/18. Reflex Blue #003399, Yellow #FFCC00.
 function flagCanvas(w) {
@@ -238,11 +239,14 @@ class Engine {
   }
   stepAt(t) { let k = 0; for (let i = 0; i < this.starts.length; i++) if (this.starts[i] <= t + 1e-6) k = i; return k; }
 
+  // bare: a phone in portrait shows the title and explanation as page text, so the map drops its card and caption and
+  // uses the whole frame. Switching it re-runs the layout, because every position depends on the camera.
+  setBare(v) { v = !!v; if (v === !!this.bare) return; this.bare = v; this.places = null; this.laid = null; }
   // ---- camera: shots are {ll:[lon,lat], z} or {fit:[lon0,lat0,lon1,lat1]}; z = screen px per map px
   shot(s) {
     if (s.fit) {
       const [lo0, la0, lo1, la1] = s.fit, a = this.geo.M(Math.min(lo0, lo1), Math.max(la0, la1)), b = this.geo.M(Math.max(lo0, lo1), Math.min(la0, la1));
-      const A = s.area ? { x0: s.area[0], y0: s.area[1], x1: s.area[2], y1: s.area[3] } : SAFE;
+      const A = s.area && !this.bare ? { x0: s.area[0], y0: s.area[1], x1: s.area[2], y1: s.area[3] } : SAFE;
       const pad = s.pad ?? 40, z = Math.min((A.x1 - A.x0 - 2 * pad) / Math.max(1, b[0] - a[0]), (A.y1 - A.y0 - 2 * pad) / Math.max(1, b[1] - a[1]));
       const sx = (A.x0 + A.x1) / 2 - W / 2, sy = (A.y0 + A.y1) / 2 - H / 2;
       return [(a[0] + b[0]) / 2 - sx / z, (a[1] + b[1]) / 2 - sy / z, z * (s.zoom ?? 1)];
@@ -279,7 +283,7 @@ class Engine {
     g.fillStyle = BOARD; g.fillRect(0, 0, W, H);
     this.drawMap(c);
     this.drawRegions(ts, c);
-    const live = this.els.filter(e => e.at <= ts + 1e-6 && ts < e.until);
+    const live = this.els.filter(e => e.at <= ts + 1e-6 && ts < e.until && !(this.bare && BARE_SKIP[e.kind]));
     const order = { label: 0, spread: 1, rays: 1, ink: 1, dot: 1, castle: 2, fire: 2.2, burst: 2.4, army: 2.5, piece: 2, tag: 3, note: 3, stamp: 3.5, flag: 3.4, card: 4, caption: 4, ransom: 5, year: 6 };
     live.sort((a, b) => (order[a.kind] ?? 3) - (order[b.kind] ?? 3));
     this.layout(lang);
@@ -783,7 +787,7 @@ class Engine {
       const scenes = moments.map(([te, wgt]) => {
         const c = this.cam(te), hard = [], soft = [];
         for (const o of this.els) {
-          if (o === e || !(o.at <= te + 1e-6 && te < o.until) || (this.movable(o) && !done.has(o))) continue;
+          if (o === e || !(o.at <= te + 1e-6 && te < o.until) || (this.movable(o) && !done.has(o)) || (this.bare && BARE_SKIP[o.kind])) continue;
           const bx = this.box(o, Math.round((te - o.at) * FPS), c, lang); if (!bx) continue;
           if (o.kind === "year" && this.yearGeom(o, Math.round((te - o.at) * FPS), lang).u < 1) continue;
           (o.kind === "label" ? soft : hard).push(bx);

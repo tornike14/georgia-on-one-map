@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Georgia on one map</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 @font-face { font-family: Caslon; src: url(fonts/caslon.ttf); font-weight: 400 700; }
 @font-face { font-family: CaslonItalic; src: url(fonts/caslon_i.ttf); font-weight: 400 700; }
@@ -54,15 +54,60 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .lang { display: flex; } .lang button { font-size: 16px; padding: 7px 12px; }
 #hint { font: 400 12px/1.3 Elite, KaSans, monospace; color: var(--mute); text-align: right; }
 kbd { font: inherit; border: 1px solid var(--mute); padding: 0 4px; border-radius: 2px; }
+
+/* ---- phones. Portrait: map on top, the step's title and explanation as readable text under it, buttons fixed at the
+   bottom within thumb reach. Landscape: the map fills the screen above one slim bar. Swipe the map to move. */
+#story, #mtop, #rot { display: none; }
+@media (max-width: 760px) and (orientation: portrait) {
+  html, body { height: auto; overflow: auto; }
+  body { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 84px; background: var(--paper); }
+  #bar, #mid { display: contents; }
+  #mtop { display: flex; order: 0; align-items: center; gap: 10px; padding: 12px 16px; background: #2a2825; color: var(--paper); font: 400 14px/1 Elite, KaSans, monospace; }
+  #mtop a { color: var(--paper); text-decoration: none; } #mtop .sp { flex: 1; } #mtop #mcount { color: var(--yel); }
+  #stage { order: 1; position: static; display: block; background: #2a2825; touch-action: pan-y; }
+  canvas { width: 100vw; box-shadow: none; }
+  #track { order: 2; height: 6px; margin: 0; background: rgba(29,28,32,.15); }
+  #track::before, .stop { display: none; } #fill { top: 0; height: 6px; background: var(--yel); }
+  #rot { display: block; order: 3; margin: 8px 16px 0; font: 400 12px/1.3 Elite, KaSans, monospace; color: var(--mute); }
+  #info { order: 4; margin: 14px 16px 0; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+  #yearbig { font-size: 22px; } #title, #count { display: none; } #cert { font-size: 12px; }
+  #story { display: block; order: 5; margin: 10px 16px 0; }
+  #story h2 { font: 700 23px/1.2 Caslon, KaSerif, serif; margin: 0 0 8px; }
+  #story p { font: 400 18px/1.5 Caslon, KaSerif, serif; margin: 0; color: #2f2d29; }
+  html[lang="ka"] #story h2 { font-size: 21px; } html[lang="ka"] #story p { font-size: 16.5px; line-height: 1.6; }
+  #src { order: 6; margin: 16px 16px 0; white-space: normal; overflow: visible; line-height: 1.9; font-size: 13px; }
+  #src .first { display: block; margin: 6px 0 0; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1.3fr 1fr 74px; gap: 8px;
+         padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 3px solid var(--ink); }
+  .nav button { height: 52px; font-size: 24px; padding: 0; } #auto { min-width: 0; font-size: 15px; }
+  #prev { order: 1; } #auto { order: 2; } #next { order: 3; }
+  .side { position: fixed; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 6; }
+  .lang button { height: 52px; width: 37px; padding: 0; font-size: 14px; } #hint { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --bar: 50px; }
+  #bar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-top-width: 2px; }
+  .nav button { height: 38px; padding: 0 14px; font-size: 18px; } #auto { min-width: 0; font-size: 13px; padding: 0 10px; }
+  #mid { display: flex; align-items: center; flex: 1; min-width: 0; }
+  #track, #src, #title, #cert, #hint { display: none; }
+  #info { margin: 0; gap: 10px; align-items: center; } #yearbig { font-size: 20px; padding: 4px 8px 3px; }
+  .side { flex-direction: row; align-items: center; } .lang button { padding: 8px 10px; font-size: 14px; }
+  #mtop { display: flex; position: fixed; top: 8px; left: 8px; z-index: 5; font: 400 12px/1 Elite, KaSans, monospace; }
+  #mtop a { color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); padding: 6px 8px; text-decoration: none; } #mtop .sp, #mcount { display: none; }
+  canvas { touch-action: pan-y; }
+}
 </style>
 </head>
 <body>
+<div id="mtop"><a href="index.html" id="home">←</a><span class="sp"></span><span id="mcount"></span></div>
 <div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="Animated map of Georgia's history"></canvas></div>
 <div id="bar">
   <div class="nav"><button id="prev" aria-label="Previous event">←</button><button id="next" aria-label="Next event">→</button><button id="auto" aria-pressed="false"></button></div>
   <div id="mid">
     <div id="track" role="tablist" aria-label="Timeline"></div>
     <div id="info"><span id="yearbig"></span><span id="title"></span><span id="cert"></span><span id="count"></span></div>
+    <div id="rot"></div>
+    <div id="story"><h2 id="stitle"></h2><p id="stext"></p></div>
     <div id="src"></div>
   </div>
   <div class="side">
@@ -76,10 +121,10 @@ kbd { font: inherit; border: 1px solid var(--mute); padding: 0 4px; border-radiu
 const Q = new URLSearchParams(location.search);
 const STORY = Q.get("story") || "full-history";
 const UI = {
-  en: { hint: "<kbd>←</kbd> <kbd>→</kbd> move through history · <kbd>Space</kbd> replay · <kbd>A</kbd> autoplay · <kbd>L</kbd> language", sources: "Sources", allsrc: "all sources", queued: "next", of: "of",
+  en: { hint: "<kbd>←</kbd> <kbd>→</kbd> move through history · <kbd>Space</kbd> replay · <kbd>A</kbd> autoplay · <kbd>L</kbd> language", sources: "Sources", allsrc: "all sources", home: "← Home", rot: "Turn your phone sideways for a bigger map. Swipe the map to move through time.", queued: "next", of: "of",
         auto: ["▶ Autoplay", "❚❚ Autoplay"], autoTitle: "Each step starts as soon as the one before ends (A)",
         cert: { exact: "exact date", year: "year", approx: "approximate", disputed: "date disputed" } },
-  ka: { hint: "<kbd>←</kbd> <kbd>→</kbd> ისტორიაში გადაადგილება · <kbd>Space</kbd> თავიდან · <kbd>A</kbd> ავტო · <kbd>L</kbd> ენა", sources: "წყაროები", allsrc: "ყველა წყარო", queued: "შემდეგი", of: "/",
+  ka: { hint: "<kbd>←</kbd> <kbd>→</kbd> ისტორიაში გადაადგილება · <kbd>Space</kbd> თავიდან · <kbd>A</kbd> ავტო · <kbd>L</kbd> ენა", sources: "წყაროები", allsrc: "ყველა წყარო", home: "← მთავარი", rot: "დიდი რუკისთვის მობილური გვერდულად დაატრიალე. დროში გადასაადგილებლად რუკა გადაწიე.", queued: "შემდეგი", of: "/",
         auto: ["▶ ავტო", "❚❚ ავტო"], autoTitle: "ყოველი ნაბიჯი წინას დასრულებისთანავე იწყება (A)",
         cert: { exact: "ზუსტი თარიღი", year: "წელი", approx: "მიახლოებითი", disputed: "თარიღი სადავოა" } },
 };
@@ -95,6 +140,8 @@ async function main() {
                 "400 40px KaSerif", "800 40px KaSerif", "500 40px KaSans", "700 40px KaSans", "900 40px KaSans"];
   await Promise.all(fams.map(f => document.fonts.load(f, "AaᲐა")));
   await eng.preload();
+  const PHONE = matchMedia("(max-width: 760px) and (orientation: portrait)");
+  if (!Q.has("capture") && !Q.has("t")) { eng.setBare(PHONE.matches); PHONE.addEventListener("change", m => eng.setBare(m.matches)); }
 
   // ---- capture mode (build/capture.py): draw each requested second and post it back as PNG
   if (Q.has("capture")) {
@@ -165,6 +212,12 @@ async function main() {
     document.getElementById("yearbig").textContent = tr(s.yearLabel, l);
     document.getElementById("title").textContent = tr(s.title, l).replace(/^[^:]+:\s*/, "");
     document.getElementById("count").textContent = `${k + 1} ${UI[l].of} ${N}`;
+    document.getElementById("mcount").textContent = `${k + 1} / ${N}`;
+    document.getElementById("home").textContent = UI[l].home; document.getElementById("home").href = `index.html?lang=${l}`;
+    document.getElementById("rot").textContent = UI[l].rot;
+    const card = s.els.find(x => x.kind === "card"), cap = s.els.find(x => x.kind === "caption");      // the same words as on the map, readable on a phone
+    document.getElementById("stitle").textContent = card ? tr(card.lines, l).replace(/\n/g, " ") : tr(s.title, l);
+    document.getElementById("stext").textContent = cap ? tr(cap.text, l) : "";
     const ev = s.event && EV[s.event], cert = document.getElementById("cert");
     if (ev) { cert.style.display = ""; cert.className = ev.date.certainty; cert.textContent = UI[l].cert[ev.date.certainty]; cert.title = ev.date.display; }
     else cert.style.display = "none";
@@ -194,6 +247,13 @@ async function main() {
     else if (e.key === "End") go(N - 1);
   });
   addEventListener("resize", info);
+  // swipe the map: left = next, right = previous
+  let sx = null, sy = 0;
+  cv.addEventListener("touchstart", e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+  cv.addEventListener("touchend", e => {
+    if (sx == null) return; const t0 = e.changedTouches[0], dx = t0.clientX - sx, dy = t0.clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else go(k - 1); }
+  }, { passive: true });
   eng.onTile = () => {};
   function frame(now) {
     if (playing) {

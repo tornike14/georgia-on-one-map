@@ -4491,9 +4491,9 @@
    "what": "After a referendum on 31 March 1991 in which about 99 percent of those voting backed independence, the Supreme Council in Tbilisi adopted the Act of Restoration of State Independence on 9 April 1991, on the basis of the 1918 Act.",
    "actor": "Supreme Council of the Republic of Georgia (chairman Zviad Gamsakhurdia)",
    "date": {
-    "display": "31 March 1991 (referendum); 9 April 1991, 12:30 (Act)",
+    "display": "9 April 1991, 12:30 (Act); 31 March 1991 (referendum)",
     "certainty": "exact",
-    "screen": "31 Mar 1991"
+    "screen": "9 Apr 1991"
    },
    "place": {
     "name": "Tbilisi (Supreme Council session)",

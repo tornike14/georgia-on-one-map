@@ -45,6 +45,15 @@ li a.n { color: var(--ink); font-weight: 700; text-decoration-thickness: 1px; te
 .used { font: 400 13px/1.4 Elite, KaSans, monospace; color: var(--mute); margin-top: 3px; }
 .used a { color: var(--ink); }
 .hide { display: none !important; }
+@media (max-width: 700px) {
+  header { position: static; padding: 14px 18px 12px; }
+  .top { gap: 10px; } h1 { font-size: 28px; order: -1; width: 100%; } .back { font-size: 13px; padding: 7px 10px; }
+  .spacer { display: none; } button { font-size: 14px; padding: 6px 9px; }
+  .row2 { gap: 8px; } input[type=search] { width: 100%; }
+  main { padding: 16px 18px 60px; } body { font-size: 16px; }
+  .st { font-size: 19px; } .yr { font-size: 18px; } ol { padding-left: 20px; }
+  li a.n { word-break: break-word; } .sup { font-size: 14px; }
+}
 footer { border-top: 3px solid var(--ink); margin-top: 30px; padding-top: 16px; font-size: 15px; color: var(--mute); }
 footer a { color: var(--ink); }
 :target .st { background: var(--yel); }
