@@ -1,0 +1,73 @@
+{
+ "window": [
+  26.0,
+  56.0,
+  32.5,
+  47.5
+ ],
+ "ref_lat": 41.5,
+ "cos": 0.7489557207890021,
+ "k": 445.06413941558094,
+ "w": 10000,
+ "h": 6676,
+ "tile": 512,
+ "levels": [
+  {
+   "w": 10000,
+   "h": 6676,
+   "cols": 20,
+   "rows": 14
+  },
+  {
+   "w": 5000,
+   "h": 3338,
+   "cols": 10,
+   "rows": 7
+  },
+  {
+   "w": 2500,
+   "h": 1669,
+   "cols": 5,
+   "rows": 4
+  },
+  {
+   "w": 1250,
+   "h": 834,
+   "cols": 3,
+   "rows": 2
+  }
+ ],
+ "source": "Natural Earth 10m land, lakes, rivers (public domain), github.com/nvkelso/natural-earth-vector",
+ "lakes": [
+  "Bey\u015fehir",
+  "E\u011firdir",
+  "Lake Sevan",
+  "Lake Tuz",
+  "Lake Urmia",
+  "Lake Van",
+  "Sea of Galilee"
+ ],
+ "rivers": [
+  "Al Furat",
+  "Aras",
+  "Atrek",
+  "Dicle",
+  "Dnipro",
+  "Don",
+  "Euphrates",
+  "Firat",
+  "Karkheh",
+  "Kelkit",
+  "Kiz?lirmak",
+  "Kuban",
+  "Kura",
+  "Murat",
+  "Qezel Owzan",
+  "Sakarya",
+  "Sefid",
+  "Southern Bug",
+  "Talkeh",
+  "Tigris",
+  "Volga"
+ ]
+}

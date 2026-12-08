@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Georgia on one map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Caslon; src: url(fonts/caslon.ttf); font-weight: 400 700; }
+@font-face { font-family: CaslonItalic; src: url(fonts/caslon_i.ttf); font-weight: 400 700; }
+@font-face { font-family: Elite; src: url(fonts/elite.ttf); }
+@font-face { font-family: Marker; src: url(fonts/marker.ttf); }
+@font-face { font-family: Anton; src: url(fonts/anton.ttf); }
+@font-face { font-family: KaSerif; src: url(fonts/ka_serif.ttf); font-weight: 100 900; }
+@font-face { font-family: KaSans; src: url(fonts/ka_sans.ttf); font-weight: 100 900; }
+:root { --ink: #1d1c20; --paper: #efebe3; --paper2: #e4ddcf; --yel: #EDBD2E; --mute: #6f6a60; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #2a2825; color: var(--ink); font: 15px/1.4 Caslon, Georgia, serif; overflow: hidden; }
+#stage { position: absolute; inset: 0 0 var(--bar, 168px) 0; display: grid; place-items: center; }
+canvas { display: block; width: min(100vw, calc((100vh - var(--bar, 168px)) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--paper); box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+#bar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--bar, 168px); background: var(--paper); border-top: 3px solid var(--ink);
+       display: grid; grid-template-columns: auto 1fr auto; gap: 0 22px; padding: 14px 26px 12px; }
+body.export #bar, body.export #stage { --bar: 0px; } body.export #bar { display: none; } body.export canvas { box-shadow: none; }
+.nav { display: flex; gap: 8px; align-items: start; }
+button { font: 700 20px/1 Anton, KaSans, sans-serif; background: var(--paper2); color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; padding: 9px 14px; cursor: pointer; }
+button:hover { background: var(--yel); } button:focus-visible { outline: 3px solid var(--yel); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#mid { min-width: 0; display: grid; grid-template-rows: auto auto 1fr; }
+#track { position: relative; height: 62px; margin: 0 40px 0 30px; }
+#track::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; border-top: 2px dashed var(--ink); opacity: .45; }
+#fill { position: absolute; left: 0; top: 16px; height: 6px; background: var(--ink); width: 0; pointer-events: none; }
+.stop { position: absolute; top: 0; width: 18px; height: 40px; transform: translateX(-50%); background: none; border: 0; padding: 0; cursor: pointer; }
+.stop i { position: absolute; left: 50%; top: 13px; width: 12px; height: 12px; transform: translateX(-50%); border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.stop.main i { width: 14px; height: 14px; top: 12px; }
+.stop.seen i { background: var(--ink); }
+.stop.on i { background: var(--yel); width: 22px; height: 22px; top: 8px; box-shadow: 2px 2px 0 var(--ink); z-index: 2; }
+.stop:hover { background: none; } .stop:hover i { background: var(--yel); }
+.stop span { position: absolute; top: 36px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 400 15px/1 Elite, KaSans, monospace; letter-spacing: .5px; color: var(--mute); pointer-events: none; }
+.stop.on span { top: 34px; z-index: 3; background: var(--yel); color: var(--ink); padding: 3px 7px; font: 400 19px/1 Anton, KaSans, sans-serif; letter-spacing: .5px; box-shadow: 2px 2px 0 var(--ink); }
+#next { position: relative; overflow: hidden; }
+#next::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: var(--ink); }
+#next.queued { background: var(--yel); }
+#next.queued::before { content: attr(data-q); position: absolute; right: 2px; top: 1px; font: 400 10px/1 Elite, KaSans, monospace; }
+#count { font: 400 14px/1 Elite, KaSans, monospace; color: var(--mute); white-space: nowrap; }
+#info { display: flex; gap: 14px; align-items: baseline; margin-top: 4px; min-width: 0; }
+#yearbig { font: 400 30px/1 Anton, KaSans, sans-serif; background: var(--ink); color: var(--yel); padding: 5px 10px 4px; white-space: nowrap; }
+#title { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cert { font: 400 13px/1 Elite, KaSans, monospace; border: 1.5px solid var(--ink); padding: 3px 6px; white-space: nowrap; }
+#cert.disputed, #cert.approx { background: var(--yel); }
+#src { font: 400 14px/1 Elite, KaSans, monospace; color: var(--mute); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#src a { color: var(--ink); text-underline-offset: 3px; } #src a.srcs { background: var(--paper2); border: 1.5px solid var(--ink); padding: 3px 7px; text-decoration: none; }
+#src a.srcs:hover { background: var(--yel); } #src .first { margin-left: 10px; }
+#auto { font-size: 15px; padding: 7px 10px; position: relative; overflow: hidden; min-width: 104px; padding: 11px 10px; }
+.side { display: flex; flex-direction: column; gap: 8px; align-items: end; }
+.lang { display: flex; } .lang button { font-size: 16px; padding: 7px 12px; }
+#hint { font: 400 12px/1.3 Elite, KaSans, monospace; color: var(--mute); text-align: right; }
+kbd { font: inherit; border: 1px solid var(--mute); padding: 0 4px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="Animated map of Georgia's history"></canvas></div>
+<div id="bar">
+  <div class="nav"><button id="prev" aria-label="Previous event">←</button><button id="next" aria-label="Next event">→</button><button id="auto" aria-pressed="false"></button></div>
+  <div id="mid">
+    <div id="track" role="tablist" aria-label="Timeline"></div>
+    <div id="info"><span id="yearbig"></span><span id="title"></span><span id="cert"></span><span id="count"></span></div>
+    <div id="src"></div>
+  </div>
+  <div class="side">
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ka">ქარ</button></div>
+    <div id="hint"></div>
+  </div>
+</div>
+<script src="js/engine.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const STORY = Q.get("story") || "full-history";
+const UI = {
+  en: { hint: "<kbd>←</kbd> <kbd>→</kbd> move through history · <kbd>Space</kbd> replay · <kbd>A</kbd> autoplay · <kbd>L</kbd> language", sources: "Sources", allsrc: "all sources", queued: "next", of: "of",
+        auto: ["▶ Autoplay", "❚❚ Autoplay"], autoTitle: "Each step starts as soon as the one before ends (A)",
+        cert: { exact: "exact date", year: "year", approx: "approximate", disputed: "date disputed" } },
+  ka: { hint: "<kbd>←</kbd> <kbd>→</kbd> ისტორიაში გადაადგილება · <kbd>Space</kbd> თავიდან · <kbd>A</kbd> ავტო · <kbd>L</kbd> ენა", sources: "წყაროები", allsrc: "ყველა წყარო", queued: "შემდეგი", of: "/",
+        auto: ["▶ ავტო", "❚❚ ავტო"], autoTitle: "ყოველი ნაბიჯი წინას დასრულებისთანავე იწყება (A)",
+        cert: { exact: "ზუსტი თარიღი", year: "წელი", approx: "მიახლოებითი", disputed: "თარიღი სადავოა" } },
+};
+async function main() {
+  const [map, assets, story, events] = await Promise.all(
+    ["assets/map/map.json", "assets/assets.json", `story/${STORY}.json`, "data/events.json"].map(u => fetch(u).then(r => r.json())));
+  const EV = Object.fromEntries(events.events.map(e => [e.id, e]));
+  const SH = Object.fromEntries(events.border_shapes.map(s => [s.name, s]));
+  if (Q.has("read")) story.withRead = true;     // video: hold each step long enough to read its explanation
+  const cv = document.getElementById("cv"), eng = new HistoryMap.Engine(cv, map, assets, story);
+  eng.lang = Q.get("lang") === "ka" ? "ka" : "en";
+  const fams = ["400 40px Caslon", "700 40px Caslon", "40px CaslonItalic", "40px Elite", "40px Marker", "40px Anton",
+                "400 40px KaSerif", "800 40px KaSerif", "500 40px KaSans", "700 40px KaSans", "900 40px KaSans"];
+  await Promise.all(fams.map(f => document.fonts.load(f, "AaᲐა")));
+  await eng.preload();
+
+  // ---- capture mode (build/capture.py): draw each requested second and post it back as PNG
+  if (Q.has("capture")) {
+    document.body.classList.add("export");
+    try {
+      const times = await fetch("/__times").then(r => r.json());
+      if (Q.has("check")) {     // layout check: every overlapping pair of text boxes, both languages
+        const out = [];
+        for (const l of ["en", "ka"]) for (const t of times) for (const o of eng.check(Math.min(eng.dur - 1e-3, t), l)) out.push(Object.assign({ lang: l }, o));
+        await fetch("/__check", { method: "POST", body: JSON.stringify(out) }); return;
+      }
+      for (let i = 0; i < times.length; i++) {
+        const t = Math.min(eng.dur - 1e-3, times[i]);
+        await eng.needTiles(t); eng.draw(t);
+        if (Q.has("stamp")) { const g = cv.getContext("2d"); g.font = "700 44px Anton"; g.fillStyle = "#c03030"; g.letterSpacing = "0px"; g.textBaseline = "bottom"; g.textAlign = "left"; g.fillText(`${t.toFixed(1)}s · step ${eng.stepAt(t)}`, 14, 1076); }
+        const blob = await (await new Promise(res => cv.toBlob(res, "image/png"))).arrayBuffer();   // bytes, so the blob is freed at once
+        for (let a = 0; ; a++) {      // a dropped upload is retried, never skipped
+          try { const r = await fetch(`/__frame?i=${i}`, { method: "POST", body: blob }); if (r.ok) break; }
+          catch (err) { if (a >= 4) throw err; }
+          await new Promise(res => setTimeout(res, 200 * (a + 1)));
+        }
+      }
+      await fetch("/__done", { method: "POST" });
+    } catch (e) { await fetch("/__error", { method: "POST", body: String(e.stack || e) }); }
+    return;
+  }
+  // ---- export mode: ?t=<seconds> draws exactly that frame, then marks the page ready
+  if (Q.has("t")) {
+    document.body.classList.add("export");
+    const t = Math.min(eng.dur - 1e-3, Math.max(0, parseFloat(Q.get("t"))));
+    await eng.needTiles(t); eng.draw(t); document.body.dataset.ready = "1"; return;
+  }
+
+  // ---- interactive: one step plays, then holds (the ink and paper keep boiling) until the next key press.
+  // A press while a step is still playing is queued: the step finishes, then the next one starts by itself.
+  const RATE = parseFloat(Q.get("rate") || story.rate || 1.2);
+  const steps = story.steps, track = document.getElementById("track"), nextBtn = document.getElementById("next"), N = steps.length;
+  let k = Math.max(0, Math.min(N - 1, parseInt(Q.get("step") || "0"))), t = eng.starts[k], playing = true, last = performance.now(), holdStart = 0, seen = new Set(), queued = 0;
+  // autoplay: as soon as a step's animation ends, the next one starts (the same moment the → button finishes filling)
+  const autoBtn = document.getElementById("auto"); let auto = Q.get("auto") === "1";
+  function setAuto(on) {
+    auto = on && (k < N - 1 || playing); autoBtn.setAttribute("aria-pressed", auto); autoBtn.textContent = UI[eng.lang].auto[auto ? 1 : 0];
+    if (auto && !playing) go(k + 1);      // switched on while a step is already held: move on now
+  }
+  const fill = document.createElement("div"); fill.id = "fill"; track.appendChild(fill);
+  const pos = i => N === 1 ? 50 : (i / (N - 1)) * 100;
+  steps.forEach((s, i) => {
+    const b = document.createElement("button"); b.className = "stop" + (s.tier === "main" ? " main" : ""); b.setAttribute("role", "tab");
+    b.style.left = `${pos(i)}%`; b.innerHTML = `<i></i><span></span>`; b.onclick = () => go(i); track.appendChild(b);
+  });
+  const stops = [...track.querySelectorAll(".stop")];
+  function setLang(l) {
+    eng.lang = l; document.documentElement.lang = l;
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+    document.getElementById("hint").innerHTML = UI[l].hint; nextBtn.dataset.q = UI[l].queued; autoBtn.textContent = UI[l].auto[auto ? 1 : 0]; autoBtn.title = UI[l].autoTitle; info();
+  }
+  function info() {
+    const s = steps[k], l = eng.lang, tr = HistoryMap.tr, W = track.clientWidth;
+    // year labels: the current one always; the others only where they have room (every century or so on the full story)
+    let lastX = -1e9; const curX = pos(k) / 100 * W, room = 64;
+    stops.forEach((b, i) => {
+      const lab = tr(steps[i].yearLabel, l), x = pos(i) / 100 * W, span = b.querySelector("span");
+      b.classList.toggle("on", i === k); b.classList.toggle("seen", seen.has(i) && i !== k); b.setAttribute("aria-selected", i === k);
+      b.title = `${lab}: ${tr(steps[i].title, l).replace(/^[^:]+:\s*/, "")}`;
+      const show = i === k || (x - lastX >= room && Math.abs(x - curX) >= room * 1.3 && (i === 0 || i === N - 1 || steps[i].mark));
+      span.textContent = show ? lab : ""; if (show && i !== k) lastX = x;
+    });
+    document.getElementById("yearbig").textContent = tr(s.yearLabel, l);
+    document.getElementById("title").textContent = tr(s.title, l).replace(/^[^:]+:\s*/, "");
+    document.getElementById("count").textContent = `${k + 1} ${UI[l].of} ${N}`;
+    const ev = s.event && EV[s.event], cert = document.getElementById("cert");
+    if (ev) { cert.style.display = ""; cert.className = ev.date.certainty; cert.textContent = UI[l].cert[ev.date.certainty]; cert.title = ev.date.display; }
+    else cert.style.display = "none";
+    let srcs = ev ? ev.sources : s.shape && SH[s.shape] ? SH[s.shape].map_sources : s.sources || [];
+    const sid = s.event || s.id, esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    document.getElementById("src").innerHTML = (srcs.length ? `<a class="srcs" href="sources.html?lang=${l}#s-${sid}" target="_blank" rel="noopener">${UI[l].sources} (${srcs.length}) →</a>` : "")
+      + `<span class="first">${srcs.length ? esc(srcs[0].name) + " · " : ""}<a href="sources.html?lang=${l}" target="_blank" rel="noopener">${UI[l].allsrc}</a></span>`;
+  }
+  function setQueued(n) { queued = n; nextBtn.classList.toggle("queued", n > 0); }
+  function go(i) { k = Math.max(0, Math.min(N - 1, i)); seen.add(k); t = eng.starts[k]; playing = true; last = performance.now(); setQueued(0); info(); }
+  function next() {
+    if (k >= N - 1 && !playing) return;
+    if (playing) setQueued(1);      // finish this step first, then go on by itself
+    else go(k + 1);
+  }
+  document.getElementById("prev").onclick = () => go(k - 1);
+  nextBtn.onclick = next;
+  autoBtn.onclick = () => setAuto(!auto);
+  document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (!e.repeat) next(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); if (!e.repeat) go(k - 1); }
+    else if (e.key === " ") { e.preventDefault(); go(k); }
+    else if (e.key === "l" || e.key === "L") setLang(eng.lang === "en" ? "ka" : "en");
+    else if (e.key === "a" || e.key === "A") setAuto(!auto);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(N - 1);
+  });
+  addEventListener("resize", info);
+  eng.onTile = () => {};
+  function frame(now) {
+    if (playing) {
+      t += (now - last) / 1000 * RATE;
+      if (t >= eng.ends[k] - 1e-3) {
+        t = eng.ends[k] - 1e-3; playing = false; holdStart = now;
+        if ((queued || auto) && k < N - 1) go(k + 1); else { setQueued(0); if (auto) setAuto(false); }
+      }
+    }
+    last = now;
+    const p = Math.min(1, Math.max(0, (t - eng.starts[k]) / (eng.ends[k] - eng.starts[k])));
+    nextBtn.style.setProperty("--p", playing ? p.toFixed(3) : 0);
+    fill.style.width = `${N === 1 ? 0 : Math.min(100, (k + (playing ? p : 1) * (k < N - 1 ? 1 : 0)) / (N - 1) * 100)}%`;
+    const B = playing ? Math.floor(t * HistoryMap.FPS) : Math.floor(t * HistoryMap.FPS) + Math.floor((now - holdStart) / 1000 * HistoryMap.FPS);
+    eng.draw(t, B);
+    requestAnimationFrame(frame);
+  }
+  setLang(eng.lang); go(k); requestAnimationFrame(frame);
+  window.__eng = eng;
+}
+main().catch(e => { document.body.insertAdjacentHTML("beforeend", `<pre style="color:#fff;position:fixed;top:0;left:0">${e.stack || e}</pre>`); throw e; });
+</script>
+</body>
+</html>

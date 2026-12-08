@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sources · Georgia on one map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Caslon; src: url(fonts/caslon.ttf); font-weight: 400 700; }
+@font-face { font-family: CaslonItalic; src: url(fonts/caslon_i.ttf); font-weight: 400 700; }
+@font-face { font-family: Elite; src: url(fonts/elite.ttf); }
+@font-face { font-family: Anton; src: url(fonts/anton.ttf); }
+@font-face { font-family: KaSerif; src: url(fonts/ka_serif.ttf); font-weight: 100 900; }
+@font-face { font-family: KaSans; src: url(fonts/ka_sans.ttf); font-weight: 100 900; }
+:root { --ink: #1d1c20; --paper: #efebe3; --paper2: #e4ddcf; --yel: #EDBD2E; --mute: #6f6a60; --red: rgb(168,38,30); }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 130px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 Caslon, KaSerif, Georgia, serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 3px solid var(--ink); padding: 16px 32px 12px; }
+.top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+h1 { font: 400 34px/1 Anton, KaSans, sans-serif; letter-spacing: .5px; margin: 0; }
+.back { font: 400 15px/1 Elite, KaSans, monospace; color: var(--ink); border: 2px solid var(--ink); padding: 8px 12px; text-decoration: none; background: var(--paper2); }
+.back:hover { background: var(--yel); }
+.spacer { flex: 1; }
+button { font: 700 16px/1 Anton, KaSans, sans-serif; background: var(--paper2); color: var(--ink); border: 2px solid var(--ink); padding: 7px 12px; cursor: pointer; }
+button:hover { background: var(--yel); } button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.row2 { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+input[type=search] { font: 16px Caslon, KaSerif, serif; border: 2px solid var(--ink); background: #f7f4ee; padding: 7px 10px; width: min(360px, 100%); }
+.stat { font: 400 14px/1.2 Elite, KaSans, monospace; color: var(--mute); }
+main { max-width: 1060px; margin: 0 auto; padding: 22px 32px 80px; }
+.intro { color: var(--mute); max-width: 760px; }
+section.step { border-top: 2px dashed rgba(29,28,32,.35); padding: 18px 0 8px; }
+.sh { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.yr { font: 400 22px/1 Anton, KaSans, sans-serif; background: var(--ink); color: var(--yel); padding: 5px 9px 4px; white-space: nowrap; }
+.st { font-size: 22px; font-weight: 700; }
+.open { font: 400 13px/1 Elite, KaSans, monospace; color: var(--ink); }
+.dis { margin: 8px 0 0; padding: 8px 12px; background: #f6efd6; border-left: 4px solid var(--yel); font-size: 15px; }
+.dis b { font: 400 12px/1 Elite, KaSans, monospace; letter-spacing: .5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+ol { margin: 10px 0 6px; padding-left: 26px; }
+li { margin: 0 0 12px; }
+li a.n { color: var(--ink); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.ty { font: 400 11px/1 Elite, KaSans, monospace; letter-spacing: .5px; text-transform: uppercase; border: 1.5px solid var(--ink); padding: 2px 5px 1px; margin-left: 6px; white-space: nowrap; vertical-align: 2px; }
+.ty.primary { background: var(--ink); color: var(--paper); } .ty.scholarly { background: var(--yel); }
+.yrs { color: var(--mute); font-size: 14px; }
+.sup { color: #3d3a35; font-size: 15px; margin-top: 2px; }
+.used { font: 400 13px/1.4 Elite, KaSans, monospace; color: var(--mute); margin-top: 3px; }
+.used a { color: var(--ink); }
+.hide { display: none !important; }
+footer { border-top: 3px solid var(--ink); margin-top: 30px; padding-top: 16px; font-size: 15px; color: var(--mute); }
+footer a { color: var(--ink); }
+:target .st { background: var(--yel); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="back" id="back" href="map.html">← <span data-t="back"></span></a>
+    <h1 data-t="h1"></h1>
+    <span class="spacer"></span>
+    <div role="group" aria-label="View"><button data-view="step"></button><button data-view="all"></button></div>
+    <div role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ka">ქარ</button></div>
+  </div>
+  <div class="row2">
+    <input type="search" id="q" aria-label="Filter">
+    <span role="group" aria-label="Type" id="types"></span>
+    <span class="stat" id="stat"></span>
+  </div>
+</header>
+<main>
+  <p class="intro" data-t="intro"></p>
+  <div id="out"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const T = {
+  en: { back: "Back to the map", h1: "Sources", step: "By step", all: "All sources A–Z", filter: "Filter: name, place, year…",
+        intro: "Every step of the map rests on the sources below. Each line says what the source supports; where sources disagree, the disagreement is shown. Primary: documents of the time, treaties, laws, official reports. Scholarly: historians' books and articles. Reference: encyclopaedias.",
+        types: { primary: "Primary", scholarly: "Scholarly", reference: "Reference" }, open: "open this step on the map →",
+        dis: "Where sources disagree", used: "Cited in", stat: (a, b, c) => `${a} sources · ${b} citations · ${c} steps`,
+        foot: "Map: Natural Earth (public domain). Look ported from salismt/map-story (MIT). Fonts: Libre Caslon, Special Elite, Permanent Marker, Anton, Noto Serif/Sans Georgian (SIL Open Font License / Apache 2.0). No historical border is drawn: names of kingdoms and empires are text placed at a centre.",
+        none: "No source matches." },
+  ka: { back: "რუკაზე დაბრუნება", h1: "წყაროები", step: "ნაბიჯების მიხედვით", all: "ყველა წყარო ა–ჰ", filter: "ძებნა: სახელი, ადგილი, წელი…",
+        intro: "რუკის ყოველი ნაბიჯი ქვემოთ ჩამოთვლილ წყაროებს ეყრდნობა. თითოეულთან წერია, რას ადასტურებს; სადაც წყაროები ერთმანეთს არ ემთხვევა, ეს ცალკეა ნაჩვენები. პირველადი: იმ დროის დოკუმენტები, ხელშეკრულებები, კანონები, ოფიციალური ანგარიშები. სამეცნიერო: ისტორიკოსების წიგნები და სტატიები. საცნობარო: ენციკლოპედიები. წყაროების უმეტესობა ინგლისურ ენაზეა.",
+        types: { primary: "პირველადი", scholarly: "სამეცნიერო", reference: "საცნობარო" }, open: "ნაბიჯის გახსნა რუკაზე →",
+        dis: "სადაც წყაროები არ ემთხვევა", used: "გამოყენებულია", stat: (a, b, c) => `${a} წყარო · ${b} ციტირება · ${c} ნაბიჯი`,
+        foot: "რუკა: Natural Earth (საჯარო საკუთრება). სტილი: salismt/map-story (MIT). შრიფტები: Libre Caslon, Special Elite, Permanent Marker, Anton, Noto Serif/Sans Georgian (SIL Open Font License / Apache 2.0). ისტორიული საზღვრები არ არის დახატული: სამეფოებისა და იმპერიების სახელები ცენტრშია დაწერილი.",
+        none: "ვერაფერი მოიძებნა." },
+};
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tr = (o, l) => o == null ? "" : typeof o === "string" ? o : (o[l] ?? o.en ?? "");
+let lang = Q.get("lang") === "ka" ? "ka" : "en", view = Q.get("view") === "all" ? "all" : "step", types = new Set(["primary", "scholarly", "reference"]);
+let STEPS = [], UNIQUE = [];
+async function main() {
+  const [story, events] = await Promise.all(["story/full-history.json", "data/events.json"].map(u => fetch(u).then(r => r.json())));
+  const EV = Object.fromEntries(events.events.map(e => [e.id, e])), SH = Object.fromEntries(events.border_shapes.map(s => [s.name, s]));
+  STEPS = story.steps.map((s, i) => {
+    const ev = s.event && EV[s.event];
+    const srcs = ev ? ev.sources : s.shape && SH[s.shape] ? SH[s.shape].map_sources : s.sources || [];
+    return { i, id: s.event || s.id, year: s.yearLabel, title: s.title, srcs, dis: ev && ev.disagreement };
+  });
+  const by = new Map();
+  for (const st of STEPS) for (const x of st.srcs) {
+    const key = x.url || x.name; if (!by.has(key)) by.set(key, { ...x, steps: [] });
+    by.get(key).steps.push(st);
+  }
+  UNIQUE = [...by.values()].sort((a, b) => a.name.replace(/^['"‘“]/, "").localeCompare(b.name.replace(/^['"‘“]/, "")));
+  document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; render(); });
+  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+  document.getElementById("q").oninput = render;
+  render();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+function src(x, withSteps) {
+  const ty = x.type ? `<span class="ty ${esc(x.type)}">${esc(T[lang].types[x.type] || x.type)}</span>` : "";
+  const name = x.url ? `<a class="n" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : `<b>${esc(x.name)}</b>`;
+  const used = withSteps ? `<div class="used">${T[lang].used}: ${x.steps.map(s => `<a href="#s-${esc(s.id)}" data-go="${esc(s.id)}">${esc(tr(s.year, lang))}</a>`).join(" · ")}</div>` : "";
+  return `<li>${name}${ty} ${x.year ? `<span class="yrs">(${esc(x.year)})</span>` : ""}${x.supports ? `<div class="sup">${esc(x.supports)}</div>` : ""}${used}</li>`;
+}
+function render() {
+  const L = T[lang], q = document.getElementById("q").value.trim().toLowerCase();
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = L[n.dataset.t]);
+  document.querySelectorAll("[data-view]").forEach(b => { b.textContent = L[b.dataset.view]; b.setAttribute("aria-pressed", b.dataset.view === view); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.getElementById("q").placeholder = L.filter;
+  document.getElementById("back").href = `map.html?lang=${lang}`;
+  document.getElementById("types").innerHTML = Object.keys(L.types).map(k => `<button data-type="${k}" aria-pressed="${types.has(k)}">${L.types[k]}</button>`).join(" ");
+  document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => { types.has(b.dataset.type) ? types.delete(b.dataset.type) : types.add(b.dataset.type); if (!types.size) types.add(b.dataset.type); render(); });
+  const ok = x => types.has(x.type || "reference") && (!q || (x.name + " " + (x.supports || "") + " " + (x.year || "")).toLowerCase().includes(q));
+  let html = "", nSrc = 0, nCit = 0, nStep = 0;
+  if (view === "step") {
+    for (const st of STEPS) {
+      const stepHit = q && (tr(st.title, "en") + " " + tr(st.title, "ka") + " " + tr(st.year, "en")).toLowerCase().includes(q);
+      const list = st.srcs.filter(x => types.has(x.type || "reference") && (stepHit || ok(x)));
+      if (!list.length) continue;
+      nStep++; nCit += list.length;
+      const dis = st.dis && !q ? `<div class="dis"><b>${L.dis}</b>${esc(st.dis)}</div>` : "";
+      html += `<section class="step" id="s-${esc(st.id)}"><div class="sh"><span class="yr">${esc(tr(st.year, lang))}</span><span class="st">${esc(tr(st.title, lang))}</span>
+        <a class="open" href="map.html?step=${st.i}&lang=${lang}">${L.open}</a></div>${dis}<ol>${list.map(x => src(x, false)).join("")}</ol></section>`;
+    }
+    nSrc = new Set(STEPS.flatMap(s => s.srcs.filter(ok).map(x => x.url || x.name))).size;
+  } else {
+    const list = UNIQUE.filter(ok); nSrc = list.length; nCit = list.reduce((a, x) => a + x.steps.length, 0); nStep = new Set(list.flatMap(x => x.steps.map(s => s.i))).size;
+    html = list.length ? `<ol>${list.map(x => src(x, true)).join("")}</ol>` : "";
+  }
+  document.getElementById("out").innerHTML = html || `<p>${L.none}</p>`;
+  document.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.preventDefault(); view = "step"; document.getElementById("q").value = ""; render(); location.hash = "s-" + a.dataset.go; document.getElementById("s-" + a.dataset.go)?.scrollIntoView(); });
+  document.getElementById("stat").textContent = L.stat(nSrc, nCit, nStep);
+  document.getElementById("foot").textContent = L.foot;
+}
+main();
+</script>
+</body>
+</html>

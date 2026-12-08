@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Georgia on one map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Georgia's history from AD 1 to 2026, one event at a time, on one animated map. English and Georgian.">
+<style>
+@font-face { font-family: Caslon; src: url(fonts/caslon.ttf); font-weight: 400 700; }
+@font-face { font-family: Elite; src: url(fonts/elite.ttf); }
+@font-face { font-family: Anton; src: url(fonts/anton.ttf); }
+@font-face { font-family: KaSerif; src: url(fonts/ka_serif.ttf); font-weight: 100 900; }
+@font-face { font-family: KaSans; src: url(fonts/ka_sans.ttf); font-weight: 100 900; }
+:root { --ink: #16151a; --paper: #f6f4ef; --card: #fffdf9; --line: #d9d4ca; --mute: #6f6a60; --or: #FF7518; }
+* { box-sizing: border-box; }
+/* everything is sized to the window height as well as its width, so the page always fits one screen */
+html, body { margin: 0; height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 18px/1.45 Caslon, KaSerif, Georgia, serif; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: auto; }
+a { color: inherit; }
+.wrap { width: min(1240px, 100% - 64px); margin: 0 auto; }
+.mono { font: 400 clamp(11px, 1.6vh, 15px)/1 Elite, KaSans, monospace; letter-spacing: 2px; text-transform: uppercase; }
+header .wrap { display: flex; align-items: center; gap: 18px; padding: clamp(12px, 3vh, 30px) 0 clamp(10px, 2.4vh, 24px); border-bottom: 1.5px solid var(--line); }
+.sp { flex: 1; }
+.srcs { text-decoration: none; color: var(--mute); } .srcs:hover { color: var(--or); }
+.lang { display: flex; } .lang button { font: 400 14px/1 Anton, KaSans, sans-serif; letter-spacing: .5px; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 11px; cursor: pointer; }
+.lang button + button { border-left: 0; } .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+main { flex: 1; min-height: 0; display: flex; align-items: center; }
+.grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(14px, 3vh, 40px) 0; }
+.me { width: clamp(52px, 11vh, 104px); height: clamp(52px, 11vh, 104px); border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); display: block; }
+.eyebrow { margin: clamp(10px, 3vh, 30px) 0 clamp(8px, 1.8vh, 18px); color: var(--mute); }
+.by { display: flex; align-items: center; gap: 16px; }
+.by span { display: flex; flex-direction: column; gap: 4px; } .by small { font: 400 clamp(11px, 1.5vh, 14px)/1 Elite, KaSans, monospace; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute); }
+.by b { font: 700 clamp(18px, 2.8vh, 26px)/1.1 Caslon, KaSerif, serif; }
+.ai { margin: clamp(10px, 2.2vh, 22px) 0 0; max-width: 34em; padding-left: 12px; border-left: 3px solid var(--or); color: var(--mute); font-size: clamp(12px, 1.75vh, 15px); line-height: 1.4; }
+.ai a { color: var(--ink); } .ai u { color: var(--ink); text-decoration: underline 2px var(--or); text-underline-offset: 3px; }
+h1 { font: 400 min(7vw, 9.6vh, 104px)/0.98 Anton, KaSans, sans-serif; letter-spacing: -0.5px; margin: 0; text-transform: uppercase; }
+html[lang="ka"] h1 { font-weight: 800; font-family: KaSans, sans-serif; letter-spacing: 0; text-transform: none; font-size: min(5.4vw, 7.4vh, 84px); line-height: 1.08; }
+h1 .or { color: var(--or); }
+.lede { max-width: 30em; margin: clamp(10px, 2.4vh, 22px) 0 0; color: #3a3833; font-size: clamp(15px, 2.3vh, 20px); }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: clamp(12px, 2.8vh, 28px); }
+.chip { font: 400 clamp(12px, 1.7vh, 15px)/1 Elite, KaSans, monospace; border: 1.5px solid var(--ink); border-radius: 999px; padding: clamp(6px, 1vh, 9px) 14px; background: var(--card); }
+.card { background: var(--card); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+.card > div { padding: clamp(14px, 3vh, 28px) clamp(18px, 2.4vw, 32px); } .card > div + div { border-top: 1.5px solid var(--line); }
+h3 { font: 700 clamp(17px, 2.5vh, 22px)/1.2 Caslon, KaSerif, serif; margin: 0 0 4px; }
+p.s { margin: 0 0 clamp(10px, 2vh, 18px); color: var(--mute); font-size: clamp(14px, 2vh, 17px); }
+.follow { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 clamp(15px, 2.1vh, 18px)/1 Caslon, KaSerif, serif; border: 2px solid var(--ink); border-radius: 10px; padding: clamp(8px, 1.4vh, 12px) 18px; background: var(--card); }
+.follow:hover { background: var(--ink); color: var(--paper); }
+.follow i { font: 700 15px/1 Arial, sans-serif; font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: #0A66C2; color: #fff; }
+.preview { display: block; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: clamp(10px, 2vh, 18px); height: clamp(90px, 26vh, 300px); }
+.preview img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; transition: transform .4s ease; }
+.preview:hover img { transform: scale(1.03); }
+.go { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; text-decoration: none; background: var(--or); color: var(--ink);
+      font: 400 clamp(20px, 4.2vh, 32px)/1 Anton, KaSans, sans-serif; letter-spacing: 1px; text-transform: uppercase; border: 2px solid var(--ink); border-radius: 12px; padding: clamp(12px, 2.4vh, 22px) 20px; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+html[lang="ka"] .go { font-weight: 800; font-family: KaSans, sans-serif; font-size: clamp(18px, 3.6vh, 28px); text-transform: none; letter-spacing: 0; }
+.go:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.go span { transition: transform .15s; } .go:hover span { transform: translateX(5px); }
+.note { margin: clamp(8px, 1.6vh, 14px) 0 0; text-align: center; color: var(--mute); font: 400 clamp(11px, 1.6vh, 14px)/1.4 Elite, KaSans, monospace; }
+.note kbd { font: inherit; border: 1px solid var(--mute); border-radius: 3px; padding: 0 5px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } h1 { font-size: min(11vw, 8vh); } .preview { display: none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="mono" data-t="brand"></span>
+  <span class="sp"></span>
+  <a class="mono srcs" id="srcs" href="sources.html" data-t="sources"></a>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ka">ქარ</button></div>
+</div></header>
+
+<main><div class="wrap grid">
+  <section>
+    <div class="by"><img class="me" src="assets/landing/tornike.jpg" alt=""><span><small data-t="by"></small><b data-t="name"></b></span></div>
+    <div class="mono eyebrow" data-t="eyebrow"></div>
+    <h1 data-h="h1"></h1>
+    <p class="lede" data-t="lede"></p>
+    <div class="chips"><span class="chip" data-t="c1"></span><span class="chip" data-t="c2"></span><span class="chip" data-t="c3"></span></div>
+    <p class="ai" data-h="ai"></p>
+  </section>
+
+  <section class="card">
+    <div>
+      <h3 data-t="fh"></h3>
+      <p class="s" data-t="fs"></p>
+      <a class="follow" href="https://www.linkedin.com/in/tornike-nizharadze/" target="_blank" rel="noopener"><i>in</i><span data-t="follow"></span></a>
+    </div>
+    <div>
+      <a class="preview go-link" href="map.html"><img src="assets/landing/map-still.jpg" alt="" data-alt="alt"></a>
+      <a class="go go-link" href="map.html"><b data-t="view"></b><span>→</span></a>
+      <p class="note" data-h="note"></p>
+    </div>
+  </section>
+</div></main>
+
+<script>
+"use strict";
+const T = {
+  en: { brand: "Georgia on one map", by: "Made by", name: "Tornike Nizharadze",
+        ai: 'Built with AI in about 2 hours. Some details may be <u>inaccurate</u> and some <u>facts are missing</u>. Every step lists its <a href="sources.html">sources</a>.', eyebrow: "Interactive map · AD 1 to 2026",
+        h1: 'Georgia\'s history.<br><span class="or">On one map.</span>',
+        lede: "Two thousand years, one event at a time: armies on the move, capitals taken, kingdoms joined and split, right up to today.",
+        c1: "67 events", c2: "English & ქართული", c3: "105 sources",
+        title: "Georgia on one map", free: "Free", fh: "Stay close to the next one.", fs: "I post what I build on LinkedIn.",
+        follow: "Follow me on LinkedIn", view: "View history",
+        note: "Use <kbd>←</kbd> <kbd>→</kbd> to move through time, or turn on autoplay.", alt: "A frame from the map: the Battle of Didgori, 1121", sources: "All sources" },
+  ka: { brand: "საქართველო ერთ რუკაზე", by: "ავტორი", name: "თორნიკე ნიჟარაძე",
+        ai: 'შექმნილია AI-ით, დაახლოებით 2 საათში. ზოგი დეტალი შეიძლება <u>არაზუსტი</u> იყოს და ზოგი <u>ფაქტი აკლია</u>. ყოველ ნაბიჯს თავისი <a href="sources.html?lang=ka">წყაროები</a> ახლავს.', eyebrow: "ინტერაქტიული რუკა · ახ. წ. 1-დან 2026-მდე",
+        h1: 'საქართველოს ისტორია.<br><span class="or">ერთ რუკაზე.</span>',
+        lede: "ორი ათასი წელი, მოვლენა მოვლენის მიყოლებით: ლაშქრობები, დაპყრობილი დედაქალაქები, გაერთიანებული და დაშლილი სამეფოები, დღემდე.",
+        c1: "67 მოვლენა", c2: "English & ქართული", c3: "105 წყარო",
+        title: "საქართველო ერთ რუკაზე", free: "უფასო", fh: "იყავი ახლოს, შემდეგისთვის.", fs: "რასაც ვაკეთებ, LinkedIn-ზე ვდებ.",
+        follow: "გამომყევი LinkedIn-ზე", view: "ისტორიის ნახვა",
+        note: "<kbd>←</kbd> <kbd>→</kbd> დროში გადასაადგილებლად, ან ჩართე ავტო.", alt: "კადრი რუკიდან: დიდგორის ბრძოლა, 1121", sources: "ყველა წყარო" },
+};
+function setLang(l) {
+  const L = T[l]; document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = L[n.dataset.t]);
+  document.querySelectorAll("[data-h]").forEach(n => n.innerHTML = L[n.dataset.h]);
+  document.querySelectorAll("[data-alt]").forEach(n => n.alt = L[n.dataset.alt]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.querySelectorAll(".go-link").forEach(a => a.href = `map.html?lang=${l}`);
+  document.getElementById("srcs").href = `sources.html?lang=${l}`;
+  try { localStorage.setItem("gom-lang", l); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+const q = new URLSearchParams(location.search).get("lang");
+let saved = null; try { saved = localStorage.getItem("gom-lang"); } catch (e) {}
+setLang(q === "ka" || q === "en" ? q : saved === "ka" ? "ka" : "en");
+</script>
+</body>
+</html>

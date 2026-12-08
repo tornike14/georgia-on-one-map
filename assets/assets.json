@@ -1,0 +1,320 @@
+{
+ "regions": {
+  "georgia-today": {
+   "x": 4580,
+   "y": 1666,
+   "w": 2400,
+   "h": 1288,
+   "style": "fixed",
+   "file": "assets/regions/georgia-today.png",
+   "source": {
+    "ne_admin0": "Georgia"
+   },
+   "note": "Georgia's internationally recognised border, Natural Earth 10m admin-0 (includes Abkhazia and South Ossetia)"
+  },
+  "test-estimated": {
+   "x": 4580,
+   "y": 1666,
+   "w": 2400,
+   "h": 1288,
+   "style": "estimated",
+   "file": "assets/regions/test-estimated.png",
+   "source": {
+    "ne_admin0": "Georgia"
+   },
+   "note": "TEST ONLY: the same outline in the estimated-edge style, to compare the two looks. Never shown as history."
+  },
+  "abkhazia": {
+   "x": 4578,
+   "y": 1668,
+   "w": 870,
+   "h": 684,
+   "style": "occupied",
+   "file": "assets/regions/abkhazia.png",
+   "source": {
+    "ne_breakaway": "Abkhazia"
+   },
+   "note": "Natural Earth 50m breakaway area 'Abkhazia' (outside Tbilisi's control since 1993; Russian troops since 2008). 50m: coarser than the 10m country outline."
+  },
+  "south-ossetia": {
+   "x": 5774,
+   "y": 2034,
+   "w": 520,
+   "h": 496,
+   "style": "occupied",
+   "file": "assets/regions/south-ossetia.png",
+   "source": {
+    "ne_breakaway": "South Ossetia"
+   },
+   "note": "Natural Earth 50m breakaway area 'South Ossetia' (Tskhinvali region; outside Tbilisi's control since 1992, all of it since 2008). 50m: coarser than the 10m outline."
+  }
+ },
+ "pieces": {
+  "king": {
+   "file": "assets/pieces/king.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "queen": {
+   "file": "assets/pieces/queen.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "saint": {
+   "file": "assets/pieces/saint.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "emperor": {
+   "file": "assets/pieces/emperor.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "shah_ancient": {
+   "file": "assets/pieces/shah_ancient.png",
+   "w": 263,
+   "h": 333,
+   "pts": {
+    "face": [
+     131.52,
+     150.08
+    ],
+    "crown": [
+     131.52,
+     29.12
+    ],
+    "chest": [
+     131.52,
+     256.32
+    ]
+   }
+  },
+  "shah": {
+   "file": "assets/pieces/shah.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "sultan": {
+   "file": "assets/pieces/sultan.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "khan": {
+   "file": "assets/pieces/khan.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "emir": {
+   "file": "assets/pieces/emir.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "officer": {
+   "file": "assets/pieces/officer.png",
+   "w": 279,
+   "h": 313,
+   "pts": {
+    "face": [
+     139.74,
+     118.66000000000001
+    ],
+    "crown": [
+     139.74,
+     61.540000000000006
+    ],
+    "chest": [
+     139.74,
+     231.54000000000002
+    ]
+   }
+  },
+  "crowd": {
+   "file": "assets/pieces/crowd.png",
+   "w": 346,
+   "h": 246,
+   "pts": {
+    "top": [
+     173.16,
+     32.76
+    ]
+   }
+  },
+  "infantry": {
+   "file": "assets/pieces/infantry.png",
+   "w": 224,
+   "h": 188,
+   "pts": {}
+  },
+  "cavalry": {
+   "file": "assets/pieces/cavalry.png",
+   "w": 232,
+   "h": 198,
+   "pts": {}
+  },
+  "musketeers": {
+   "file": "assets/pieces/musketeers.png",
+   "w": 210,
+   "h": 188,
+   "pts": {}
+  },
+  "riflemen": {
+   "file": "assets/pieces/riflemen.png",
+   "w": 225,
+   "h": 171,
+   "pts": {}
+  },
+  "tank": {
+   "file": "assets/pieces/tank.png",
+   "w": 239,
+   "h": 143,
+   "pts": {}
+  },
+  "castle": {
+   "file": "assets/pieces/castle.png",
+   "w": 279,
+   "h": 211,
+   "pts": {
+    "flag": [
+     139.74,
+     17.34
+    ]
+   }
+  },
+  "ruin": {
+   "file": "assets/pieces/ruin.png",
+   "w": 279,
+   "h": 211,
+   "pts": {}
+  },
+  "church": {
+   "file": "assets/pieces/church.png",
+   "w": 239,
+   "h": 239,
+   "pts": {}
+  },
+  "scroll": {
+   "file": "assets/pieces/scroll.png",
+   "w": 187,
+   "h": 211,
+   "pts": {}
+  },
+  "crown": {
+   "file": "assets/pieces/crown.png",
+   "w": 175,
+   "h": 133,
+   "pts": {}
+  }
+ }
+}
