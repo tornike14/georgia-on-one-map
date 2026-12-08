@@ -24,8 +24,8 @@ header .wrap { display: flex; align-items: center; gap: 18px; padding: clamp(12p
 .srcs { text-decoration: none; color: var(--mute); } .srcs:hover { color: var(--or); }
 .lang { display: flex; } .lang button { font: 400 14px/1 Anton, KaSans, sans-serif; letter-spacing: .5px; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 11px; cursor: pointer; }
 .lang button + button { border-left: 0; } .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-main { flex: 1; min-height: 0; display: flex; align-items: center; }
-.grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(14px, 3vh, 40px) 0; }
+main { flex: 1 0 auto; display: flex; }   /* .grid centres itself with auto margins, so a tall page scrolls instead of sliding under the header */
+.grid { margin-block: auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(14px, 3vh, 40px) 0; }
 .me { width: clamp(52px, 11vh, 104px); height: clamp(52px, 11vh, 104px); border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); display: block; }
 .eyebrow { margin: clamp(10px, 3vh, 30px) 0 clamp(8px, 1.8vh, 18px); color: var(--mute); }
 .by { display: flex; align-items: center; gap: 16px; }
