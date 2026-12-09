@@ -86,14 +86,14 @@ const T = {
   en: { back: "Back to the map", h1: "Sources", step: "By step", all: "All sources A–Z", filter: "Filter: name, place, year…",
         intro: "Every step of the map rests on the sources below. Each line says what the source supports; where sources disagree, the disagreement is shown. Primary: documents of the time, treaties, laws, official reports. Scholarly: historians' books and articles. Reference: encyclopaedias.",
         types: { primary: "Primary", scholarly: "Scholarly", reference: "Reference" }, open: "open this step on the map →",
-        dis: "Where sources disagree", used: "Cited in", stat: (a, b, c) => `${a} sources · ${b} citations · ${c} steps`,
-        foot: "Map: Natural Earth (public domain). Look ported from salismt/map-story (MIT). Fonts: Libre Caslon, Special Elite, Permanent Marker, Anton, Noto Serif/Sans Georgian (SIL Open Font License / Apache 2.0). No historical border is drawn: names of kingdoms and empires are text placed at a centre.",
+        dis: "Where sources disagree", photo: "Photo", unsourced: "Photographer not confirmed; rights belong to the photographer", edit: { "resized": "resized for the map", "cropped and resized": "cropped and resized for the map" }, used: "Cited in", stat: (a, b, c) => `${a} sources · ${b} citations · ${c} steps`,
+        foot: "Map: Natural Earth (public domain). Look ported from salismt/map-story (MIT). Fonts: Libre Caslon, Special Elite, Permanent Marker, Anton, Noto Serif/Sans Georgian (SIL Open Font License / Apache 2.0). No historical border is drawn: names of kingdoms and empires are text placed at a centre. Photos: Wikimedia Commons, credited on each step where one appears. Music and sound effects are generated in the browser; no recordings are used.",
         none: "No source matches." },
   ka: { back: "რუკაზე დაბრუნება", h1: "წყაროები", step: "ნაბიჯების მიხედვით", all: "ყველა წყარო ა–ჰ", filter: "ძებნა: სახელი, ადგილი, წელი…",
         intro: "რუკის ყოველი ნაბიჯი ქვემოთ ჩამოთვლილ წყაროებს ეყრდნობა. თითოეულთან წერია, რას ადასტურებს; სადაც წყაროები ერთმანეთს არ ემთხვევა, ეს ცალკეა ნაჩვენები. პირველადი: იმ დროის დოკუმენტები, ხელშეკრულებები, კანონები, ოფიციალური ანგარიშები. სამეცნიერო: ისტორიკოსების წიგნები და სტატიები. საცნობარო: ენციკლოპედიები. წყაროების უმეტესობა ინგლისურ ენაზეა.",
         types: { primary: "პირველადი", scholarly: "სამეცნიერო", reference: "საცნობარო" }, open: "ნაბიჯის გახსნა რუკაზე →",
-        dis: "სადაც წყაროები არ ემთხვევა", used: "გამოყენებულია", stat: (a, b, c) => `${a} წყარო · ${b} ციტირება · ${c} ნაბიჯი`,
-        foot: "რუკა: Natural Earth (საჯარო საკუთრება). სტილი: salismt/map-story (MIT). შრიფტები: Libre Caslon, Special Elite, Permanent Marker, Anton, Noto Serif/Sans Georgian (SIL Open Font License / Apache 2.0). ისტორიული საზღვრები არ არის დახატული: სამეფოებისა და იმპერიების სახელები ცენტრშია დაწერილი.",
+        dis: "სადაც წყაროები არ ემთხვევა", photo: "ფოტო", unsourced: "ავტორი დაუდგენელია; უფლებები ფოტოგრაფს ეკუთვნის", edit: { "resized": "ზომა შეცვლილია რუკისთვის", "cropped and resized": "მოჭრილია და ზომა შეცვლილია რუკისთვის" }, used: "გამოყენებულია", stat: (a, b, c) => `${a} წყარო · ${b} ციტირება · ${c} ნაბიჯი`,
+        foot: "რუკა: Natural Earth (საჯარო საკუთრება). სტილი: salismt/map-story (MIT). შრიფტები: Libre Caslon, Special Elite, Permanent Marker, Anton, Noto Serif/Sans Georgian (SIL Open Font License / Apache 2.0). ისტორიული საზღვრები არ არის დახატული: სამეფოებისა და იმპერიების სახელები ცენტრშია დაწერილი. ფოტოები: Wikimedia Commons, ავტორი მითითებულია შესაბამის ნაბიჯთან. მუსიკა და ხმოვანი ეფექტები ბრაუზერში იქმნება; ჩანაწერები არ გამოიყენება.",
         none: "ვერაფერი მოიძებნა." },
 };
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -106,7 +106,7 @@ async function main() {
   STEPS = story.steps.map((s, i) => {
     const ev = s.event && EV[s.event];
     const srcs = ev ? ev.sources : s.shape && SH[s.shape] ? SH[s.shape].map_sources : s.sources || [];
-    return { i, id: s.event || s.id, year: s.yearLabel, title: s.title, srcs, dis: ev && ev.disagreement };
+    return { i, id: s.event || s.id, year: s.yearLabel, title: s.title, srcs, dis: ev && ev.disagreement, photo: s.els.find(x => x.kind === "photo") };
   });
   const by = new Map();
   for (const st of STEPS) for (const x of st.srcs) {
@@ -145,8 +145,10 @@ function render() {
       if (!list.length) continue;
       nStep++; nCit += list.length;
       const dis = st.dis && !q ? `<div class="dis"><b>${L.dis}</b>${esc(st.dis)}</div>` : "";
+      const P = st.photo, lic = P && (P.license_url ? `<a href="${esc(P.license_url)}" target="_blank" rel="noopener">${esc(P.license)}</a>` : esc(P.license));
+      const ph = P && !q ? `<div class="dis"><b>${L.photo}</b>${esc(tr(P.caption, lang))}. ${P.page ? `<a href="${esc(P.page)}" target="_blank" rel="noopener">${esc(tr(P.credit, lang).replace(/^[^:]+:\s*/, "").replace(/ · .*$/, ""))}</a>, ${lic}, Wikimedia Commons; ${esc(L.edit[P.edit] || P.edit)}` : esc(L.unsourced)}.</div>` : "";
       html += `<section class="step" id="s-${esc(st.id)}"><div class="sh"><span class="yr">${esc(tr(st.year, lang))}</span><span class="st">${esc(tr(st.title, lang))}</span>
-        <a class="open" href="map.html?step=${st.i}&lang=${lang}">${L.open}</a></div>${dis}<ol>${list.map(x => src(x, false)).join("")}</ol></section>`;
+        <a class="open" href="map.html?step=${st.i}&lang=${lang}">${L.open}</a></div>${dis}${ph}<ol>${list.map(x => src(x, false)).join("")}</ol></section>`;
     }
     nSrc = new Set(STEPS.flatMap(s => s.srcs.filter(ok).map(x => x.url || x.name))).size;
   } else {

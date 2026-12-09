@@ -24,8 +24,8 @@ body.export #bar, body.export #stage { --bar: 0px; } body.export #bar { display:
 button { font: 700 20px/1 Anton, KaSans, sans-serif; background: var(--paper2); color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; padding: 9px 14px; cursor: pointer; }
 button:hover { background: var(--yel); } button:focus-visible { outline: 3px solid var(--yel); outline-offset: 2px; }
 button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-#mid { min-width: 0; display: grid; grid-template-rows: auto auto 1fr; }
-#track { position: relative; height: 62px; margin: 0 40px 0 30px; }
+#mid { min-width: 0; display: grid; grid-template-rows: auto auto auto; align-content: start; }
+#track { position: relative; height: 58px; margin: 0 40px 0 30px; }
 #track::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; border-top: 2px dashed var(--ink); opacity: .45; }
 #fill { position: absolute; left: 0; top: 16px; height: 6px; background: var(--ink); width: 0; pointer-events: none; }
 .stop { position: absolute; top: 0; width: 18px; height: 40px; transform: translateX(-50%); background: none; border: 0; padding: 0; cursor: pointer; }
@@ -41,19 +41,21 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 #next.queued { background: var(--yel); }
 #next.queued::before { content: attr(data-q); position: absolute; right: 2px; top: 1px; font: 400 10px/1 Elite, KaSans, monospace; }
 #count { font: 400 14px/1 Elite, KaSans, monospace; color: var(--mute); white-space: nowrap; }
-#info { display: flex; gap: 14px; align-items: baseline; margin-top: 4px; min-width: 0; }
-#yearbig { font: 400 30px/1 Anton, KaSans, sans-serif; background: var(--ink); color: var(--yel); padding: 5px 10px 4px; white-space: nowrap; }
+#info { display: flex; gap: 14px; align-items: center; margin-top: 4px; min-width: 0; }
+#yearbig { display: inline-block; font: 400 30px/1.1 Anton, KaSans, sans-serif; background: var(--ink); color: var(--yel); padding: 5px 10px 4px; white-space: nowrap; }
 #title { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #cert { font: 400 13px/1 Elite, KaSans, monospace; border: 1.5px solid var(--ink); padding: 3px 6px; white-space: nowrap; }
 #cert.disputed, #cert.approx { background: var(--yel); }
-#src { font: 400 14px/1 Elite, KaSans, monospace; color: var(--mute); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#src a { color: var(--ink); text-underline-offset: 3px; } #src a.srcs { background: var(--paper2); border: 1.5px solid var(--ink); padding: 3px 7px; text-decoration: none; }
+#src { font: 400 14px/1.2 Elite, KaSans, monospace; color: var(--mute); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#src a { color: var(--ink); text-underline-offset: 3px; } #src a.srcs { display: inline-block; background: var(--paper2); border: 1.5px solid var(--ink); padding: 3px 7px; text-decoration: none; }
 #src a.srcs:hover { background: var(--yel); } #src .first { margin-left: 10px; }
 #auto { font-size: 15px; padding: 7px 10px; position: relative; overflow: hidden; min-width: 104px; padding: 11px 10px; }
-.side { display: flex; flex-direction: column; gap: 8px; align-items: end; }
-.lang { display: flex; } .lang button { font-size: 16px; padding: 7px 12px; }
+.side { display: flex; flex-direction: column; gap: 8px; align-items: end; max-width: 330px; }
+.lang { display: flex; } .ctl { display: flex; gap: 8px; align-items: center; } .lang button { font-size: 16px; padding: 7px 12px; }
 #hint { font: 400 12px/1.3 Elite, KaSans, monospace; color: var(--mute); text-align: right; }
 kbd { font: inherit; border: 1px solid var(--mute); padding: 0 4px; border-radius: 2px; }
+.snd { font-size: 14px; padding: 6px 10px; } .snd[aria-pressed="false"] { background: var(--paper2); color: var(--mute); text-decoration: line-through; }
+#mtop .snd { display: none; color: var(--ink); background: var(--yel); } #mtop .snd[aria-pressed="false"] { background: var(--paper2); color: var(--mute); } #sphoto { display: none; }
 
 /* ---- phones. Portrait: map on top, the step's title and explanation as readable text under it, buttons fixed at the
    bottom within thumb reach. Landscape: the map fills the screen above one slim bar. Swipe the map to move. */
@@ -74,6 +76,9 @@ kbd { font: inherit; border: 1px solid var(--mute); padding: 0 4px; border-radiu
   #story { display: block; order: 5; margin: 10px 16px 0; }
   #story h2 { font: 700 23px/1.2 Caslon, KaSerif, serif; margin: 0 0 8px; }
   #story p { font: 400 18px/1.5 Caslon, KaSerif, serif; margin: 0; color: #2f2d29; }
+  #sphoto.on { display: block; margin: 16px 0 0; } #sphoto img { display: block; width: 100%; height: auto; border: 8px solid #f6f4ee; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  #sphoto figcaption { font: 400 13px/1.45 Elite, KaSans, monospace; color: var(--mute); margin-top: 8px; } #sphoto figcaption b { font-weight: 400; color: var(--ink); display: block; }
+  .side #snd { display: none; } #mtop .snd { display: inline-block; font: 400 13px/1 Elite, KaSans, monospace; padding: 6px 9px; border-width: 1.5px; }
   html[lang="ka"] #story h2 { font-size: 21px; } html[lang="ka"] #story p { font-size: 16.5px; line-height: 1.6; }
   #src { order: 6; margin: 16px 16px 0; white-space: normal; overflow: visible; line-height: 1.9; font-size: 13px; }
   #src .first { display: block; margin: 6px 0 0; }
@@ -94,12 +99,13 @@ kbd { font: inherit; border: 1px solid var(--mute); padding: 0 4px; border-radiu
   .side { flex-direction: row; align-items: center; } .lang button { padding: 8px 10px; font-size: 14px; }
   #mtop { display: flex; position: fixed; top: 8px; left: 8px; z-index: 5; font: 400 12px/1 Elite, KaSans, monospace; }
   #mtop a { color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); padding: 6px 8px; text-decoration: none; } #mtop .sp, #mcount { display: none; }
+  .side #snd { display: none; } #mtop .snd { display: inline-block; font: 400 12px/1 Elite, KaSans, monospace; padding: 6px 8px; margin-left: 6px; }
   canvas { touch-action: pan-y; }
 }
 </style>
 </head>
 <body>
-<div id="mtop"><a href="index.html" id="home">←</a><span class="sp"></span><span id="mcount"></span></div>
+<div id="mtop"><a href="index.html" id="home">←</a><span class="sp"></span><button class="snd" aria-pressed="true"></button><span id="mcount"></span></div>
 <div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="Animated map of Georgia's history"></canvas></div>
 <div id="bar">
   <div class="nav"><button id="prev" aria-label="Previous event">←</button><button id="next" aria-label="Next event">→</button><button id="auto" aria-pressed="false"></button></div>
@@ -107,25 +113,27 @@ kbd { font: inherit; border: 1px solid var(--mute); padding: 0 4px; border-radiu
     <div id="track" role="tablist" aria-label="Timeline"></div>
     <div id="info"><span id="yearbig"></span><span id="title"></span><span id="cert"></span><span id="count"></span></div>
     <div id="rot"></div>
-    <div id="story"><h2 id="stitle"></h2><p id="stext"></p></div>
+    <div id="story"><h2 id="stitle"></h2><p id="stext"></p><figure id="sphoto"><img alt=""><figcaption></figcaption></figure></div>
     <div id="src"></div>
   </div>
   <div class="side">
-    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ka">ქარ</button></div>
+    <div class="ctl"><button id="snd" class="snd" aria-pressed="true"></button>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ka">ქარ</button></div></div>
     <div id="hint"></div>
   </div>
 </div>
 <script src="js/engine.js"></script>
+<script src="js/sound.js"></script>
 <script>
 "use strict";
 const Q = new URLSearchParams(location.search);
 const STORY = Q.get("story") || "full-history";
 const UI = {
-  en: { hint: "<kbd>←</kbd> <kbd>→</kbd> move through history · <kbd>Space</kbd> replay · <kbd>A</kbd> autoplay · <kbd>L</kbd> language", sources: "Sources", allsrc: "all sources", home: "← Home", rot: "Turn your phone sideways for a bigger map. Swipe the map to move through time.", queued: "next", of: "of",
-        auto: ["▶ Autoplay", "❚❚ Autoplay"], autoTitle: "Each step starts as soon as the one before ends (A)",
+  en: { hint: "<kbd>←</kbd> <kbd>→</kbd> move through history · <kbd>Space</kbd> replay · <kbd>A</kbd> autoplay · <kbd>L</kbd> language · <kbd>M</kbd> sound", sources: "Sources", allsrc: "all sources", home: "← Home", rot: "Turn your phone sideways for a bigger map. Swipe the map to move through time.", queued: "next", of: "of",
+        auto: ["▶ Autoplay", "❚❚ Autoplay"], autoTitle: "Each step starts as soon as the one before ends (A)", snd: ["♪ Sound off", "♪ Sound on"], sndTitle: "Music and sound effects (M)",
         cert: { exact: "exact date", year: "year", approx: "approximate", disputed: "date disputed" } },
-  ka: { hint: "<kbd>←</kbd> <kbd>→</kbd> ისტორიაში გადაადგილება · <kbd>Space</kbd> თავიდან · <kbd>A</kbd> ავტო · <kbd>L</kbd> ენა", sources: "წყაროები", allsrc: "ყველა წყარო", home: "← მთავარი", rot: "დიდი რუკისთვის მობილური გვერდულად დაატრიალე. დროში გადასაადგილებლად რუკა გადაწიე.", queued: "შემდეგი", of: "/",
-        auto: ["▶ ავტო", "❚❚ ავტო"], autoTitle: "ყოველი ნაბიჯი წინას დასრულებისთანავე იწყება (A)",
+  ka: { hint: "<kbd>←</kbd> <kbd>→</kbd> ისტორიაში გადაადგილება · <kbd>Space</kbd> თავიდან · <kbd>A</kbd> ავტო · <kbd>L</kbd> ენა · <kbd>M</kbd> ხმა", sources: "წყაროები", allsrc: "ყველა წყარო", home: "← მთავარი", rot: "დიდი რუკისთვის მობილური გვერდულად დაატრიალე. დროში გადასაადგილებლად რუკა გადაწიე.", queued: "შემდეგი", of: "/",
+        auto: ["▶ ავტო", "❚❚ ავტო"], autoTitle: "ყოველი ნაბიჯი წინას დასრულებისთანავე იწყება (A)", snd: ["♪ ხმა გამორთ.", "♪ ხმა ჩართ."], sndTitle: "მუსიკა და ხმოვანი ეფექტები (M)",
         cert: { exact: "ზუსტი თარიღი", year: "წელი", approx: "მიახლოებითი", disputed: "თარიღი სადავოა" } },
 };
 async function main() {
@@ -164,6 +172,10 @@ async function main() {
           await new Promise(res => setTimeout(res, 200 * (a + 1)));
         }
       }
+      if (Q.has("sound")) {      // the soundtrack, rendered offline from the same cues the site plays live
+        const rate = times.length > 1 ? (times[1] - times[0]) * 30 : 1, wav = await HistorySound.render(eng, times[0], times[times.length - 1] + rate / 30, rate);
+        await fetch("/__audio", { method: "POST", body: wav });
+      }
       await fetch("/__done", { method: "POST" });
     } catch (e) { await fetch("/__error", { method: "POST", body: String(e.stack || e) }); }
     return;
@@ -196,7 +208,7 @@ async function main() {
   function setLang(l) {
     eng.lang = l; document.documentElement.lang = l;
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-    document.getElementById("hint").innerHTML = UI[l].hint; nextBtn.dataset.q = UI[l].queued; autoBtn.textContent = UI[l].auto[auto ? 1 : 0]; autoBtn.title = UI[l].autoTitle; info();
+    document.getElementById("hint").innerHTML = UI[l].hint; nextBtn.dataset.q = UI[l].queued; autoBtn.textContent = UI[l].auto[auto ? 1 : 0]; autoBtn.title = UI[l].autoTitle; if (typeof sndUI === "function") sndUI(); info();
   }
   function info() {
     const s = steps[k], l = eng.lang, tr = HistoryMap.tr, W = track.clientWidth;
@@ -218,6 +230,10 @@ async function main() {
     const card = s.els.find(x => x.kind === "card"), cap = s.els.find(x => x.kind === "caption");      // the same words as on the map, readable on a phone
     document.getElementById("stitle").textContent = card ? tr(card.lines, l).replace(/\n/g, " ") : tr(s.title, l);
     document.getElementById("stext").textContent = cap ? tr(cap.text, l) : "";
+    const ph = s.els.find(x => x.kind === "photo"), fig = document.getElementById("sphoto");
+    fig.classList.toggle("on", !!ph);
+    if (ph) { fig.querySelector("img").src = ph.src; fig.querySelector("img").alt = tr(ph.caption, l); fig.querySelector("figcaption").innerHTML = `<b></b><a target="_blank" rel="noopener"></a>`;
+      fig.querySelector("b").textContent = tr(ph.caption, l); const a = fig.querySelector("figcaption a"); a.textContent = tr(ph.credit, l); if (ph.page) a.href = ph.page; else a.removeAttribute("href"); }
     const ev = s.event && EV[s.event], cert = document.getElementById("cert");
     if (ev) { cert.style.display = ""; cert.className = ev.date.certainty; cert.textContent = UI[l].cert[ev.date.certainty]; cert.title = ev.date.display; }
     else cert.style.display = "none";
@@ -227,7 +243,7 @@ async function main() {
       + `<span class="first">${srcs.length ? esc(srcs[0].name) + " · " : ""}<a href="sources.html?lang=${l}" target="_blank" rel="noopener">${UI[l].allsrc}</a></span>`;
   }
   function setQueued(n) { queued = n; nextBtn.classList.toggle("queued", n > 0); }
-  function go(i) { k = Math.max(0, Math.min(N - 1, i)); seen.add(k); t = eng.starts[k]; playing = true; last = performance.now(); setQueued(0); info(); }
+  function go(i) { k = Math.max(0, Math.min(N - 1, i)); seen.add(k); t = eng.starts[k]; prevT = t - 1e-4; playing = true; last = performance.now(); setQueued(0); info(); }
   function next() {
     if (k >= N - 1 && !playing) return;
     if (playing) setQueued(1);      // finish this step first, then go on by itself
@@ -255,9 +271,16 @@ async function main() {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else go(k - 1); }
   }, { passive: true });
   eng.onTile = () => {};
+  // sound: starts with the first key press or tap (browsers allow audio only after one); M or the button turns it off
+  const snd = new HistorySound.Live(eng), sndBtns = [...document.querySelectorAll(".snd")];
+  function sndUI() { sndBtns.forEach(b => { b.setAttribute("aria-pressed", snd.on); b.textContent = UI[eng.lang].snd[snd.on ? 1 : 0]; b.title = UI[eng.lang].sndTitle; }); }
+  sndBtns.forEach(b => b.onclick = e => { e.stopPropagation(); snd.set(!snd.on); sndUI(); });
+  for (const ev of ["keydown", "pointerdown", "touchend"]) addEventListener(ev, () => snd.start(), { passive: true });
+  addEventListener("keydown", e => { if (e.key === "m" || e.key === "M") { snd.set(!snd.on); sndUI(); } });
+  let prevT = t;
   function frame(now) {
     if (playing) {
-      t += (now - last) / 1000 * RATE;
+      prevT = t; t += (now - last) / 1000 * RATE;
       if (t >= eng.ends[k] - 1e-3) {
         t = eng.ends[k] - 1e-3; playing = false; holdStart = now;
         if ((queued || auto) && k < N - 1) go(k + 1); else { setQueued(0); if (auto) setAuto(false); }
@@ -269,10 +292,11 @@ async function main() {
     fill.style.width = `${N === 1 ? 0 : Math.min(100, (k + (playing ? p : 1) * (k < N - 1 ? 1 : 0)) / (N - 1) * 100)}%`;
     const B = playing ? Math.floor(t * HistoryMap.FPS) : Math.floor(t * HistoryMap.FPS) + Math.floor((now - holdStart) / 1000 * HistoryMap.FPS);
     eng.draw(t, B);
+    if (playing || prevT < t) { snd.pass(prevT, t, RATE); prevT = t; }
     requestAnimationFrame(frame);
   }
   setLang(eng.lang); go(k); requestAnimationFrame(frame);
-  window.__eng = eng;
+  window.__eng = eng; window.__snd = snd;
 }
 main().catch(e => { document.body.insertAdjacentHTML("beforeend", `<pre style="color:#fff;position:fixed;top:0;left:0">${e.stack || e}</pre>`); throw e; });
 </script>

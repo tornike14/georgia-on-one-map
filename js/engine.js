@@ -160,7 +160,7 @@ function stampCanvas(text, lang, size, seed) {
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 const STAMP = "rgb(168,38,30)";
-const BARE_SKIP = { card: 1, caption: 1 };
+const BARE_SKIP = { card: 1, caption: 1, photo: 1 };      // a phone shows the photo under the text instead
 // the flag of Europe, from its official geometry: 2:3, twelve gold five-pointed stars, one point up, at the clock hours on a
 // circle of radius h/3; each star's points lie on a circle of radius h/18. Reflex Blue #003399, Yellow #FFCC00.
 function flagCanvas(w) {
@@ -215,6 +215,7 @@ class Engine {
     for (const f of ["assets/paper/paper.png", "assets/paper/specks1.png", "assets/paper/specks2.png", "assets/paper/specks3.png"]) ps.push(this.img(f).decode().catch(() => {}));
     for (const r of Object.values(this.assets.regions)) ps.push(this.img(r.file).decode().catch(() => {}));
     for (const p of Object.values(this.assets.pieces)) ps.push(this.img(p.file).decode().catch(() => {}));
+    for (const e of this.els) if (e.kind === "photo") ps.push(this.img(e.src).decode().catch(() => {}));
     return Promise.all(ps);
   }
 
@@ -284,7 +285,7 @@ class Engine {
     this.drawMap(c);
     this.drawRegions(ts, c);
     const live = this.els.filter(e => e.at <= ts + 1e-6 && ts < e.until && !(this.bare && BARE_SKIP[e.kind]));
-    const order = { label: 0, spread: 1, rays: 1, ink: 1, dot: 1, castle: 2, fire: 2.2, burst: 2.4, army: 2.5, piece: 2, tag: 3, note: 3, stamp: 3.5, flag: 3.4, card: 4, caption: 4, ransom: 5, year: 6 };
+    const order = { label: 0, spread: 1, rays: 1, ink: 1, dot: 1, castle: 2, fire: 2.2, burst: 2.4, army: 2.5, piece: 2, tag: 3, note: 3, stamp: 3.5, flag: 3.4, photo: 3.8, card: 4, caption: 4, ransom: 5, year: 6 };
     live.sort((a, b) => (order[a.kind] ?? 3) - (order[b.kind] ?? 3));
     this.layout(lang);
     const fade = this.frameBoxes(live, ts, c, lang).fade;     // map labels give way to any other text on top of them
@@ -628,6 +629,28 @@ class Engine {
     g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 10; g.shadowOffsetX = 4; g.shadowOffsetY = 6;
     g.drawImage(im, -im.width / 2, -im.height / 2);
   }
+  // a press photograph pinned to the board: a white print with a typed caption and credit, taped at the top
+  photoGeom(e, lang) {
+    const im = this.img(e.src), w = e.w ?? 440, h = Math.round(w * (im.naturalHeight || 3) / (im.naturalWidth || 4)), pad = 14;
+    const cs = lang === "ka" ? 17 : 19, ks = lang === "ka" ? 12.5 : 13.5, capH = Math.round(cs * 1.3 + ks * 1.3 + 22);
+    return { im, w, h, pad, cs, ks, capH, PW: w + pad * 2, PH: h + pad + capH };
+  }
+  k_photo(e, fr, c, b, lang) {
+    const g = this.g, G = this.photoGeom(e, lang); if (!G.im.complete || !G.im.naturalWidth) return;
+    const sh = sheetCanvas(G.PW, G.PH, PAPERW, 300 + (e.step || 0), true, 1.6), k = easeOut((fr + 1) / 8), s = slap(fr);
+    g.globalAlpha = Math.min(1, (fr + 1) / 3);
+    g.translate(e.x + b[0] * 0.2, e.y + b[1] * 0.2 + (1 - k) * 40); g.rotate(-((e.ang ?? 2) + b[2] * 0.2) * Math.PI / 180); g.scale(s, s);
+    const x0 = -G.PW / 2, y0 = -G.PH / 2;
+    g.drawImage(sh, x0 - sh.pad, y0 - sh.pad);
+    g.filter = "sepia(0.18) contrast(1.04)"; g.drawImage(G.im, x0 + G.pad, y0 + G.pad, G.w, G.h); g.filter = "none";
+    g.strokeStyle = "rgba(29,28,32,0.35)"; g.lineWidth = 1; g.strokeRect(x0 + G.pad, y0 + G.pad, G.w, G.h);
+    const fit = (txt, size, font) => { let f = fontStr(lang, font, size); while (textWidth(g, txt, f) > G.w && size > 9) f = fontStr(lang, font, size -= 0.5); return f; };
+    const cap = tr(e.caption, lang), cred = tr(e.credit, lang), ty = y0 + G.pad + G.h + 12;
+    g.textBaseline = "top"; g.letterSpacing = "0px"; g.fillStyle = INK; g.font = fit(cap, G.cs, "elite"); g.fillText(cap, x0 + G.pad, ty);
+    g.fillStyle = "rgb(96,92,84)"; g.font = fit(cred, G.ks, "elite"); g.fillText(cred, x0 + G.pad, ty + G.cs * 1.3 + 4);
+    g.save(); g.translate(0, y0 + 2); g.rotate((e.tape ?? -3) * Math.PI / 180);     // a strip of tape holding it up
+    g.globalAlpha = 0.72; g.fillStyle = "rgb(236,226,196)"; g.globalCompositeOperation = "multiply"; roughRect(g, -62, -16, 124, 32, e.step || 1, 1.2, 12); g.fill(); g.restore();
+  }
   // rays around a point (a church founded, a declaration): ink strokes turning slowly
   k_rays(e, fr, c) {
     const g = this.g, [x, y] = this.anchor(e, c), n = e.n ?? 20, r0 = e.r0 ?? 64, r1 = r0 + ((e.r1 ?? 130) - r0) * easeOut((fr + 1) / 10), t = Math.floor(fr / 2) * 2 / FPS;
@@ -725,6 +748,7 @@ class Engine {
         return turned(x, y, im.width, im.height, -im.width / 2, -im.height / 2, e.ang ?? -4);
       }
       case "burst": { const [x, y] = this.anchor(e, c), r = (e.r ?? 62) * 1.05; return sp(x - r, y - r, x + r, y + r); }
+      case "photo": { const G = this.photoGeom(e, lang); return turned(e.x, e.y - 18, G.PW + 6, G.PH + 24, -(G.PW + 6) / 2, -(G.PH + 6) / 2, e.ang ?? 2); }
       case "fire": { const [x, y] = this.anchor(e, c), s2 = e.size ?? 54; return sp(x - s2 * 0.7, y - s2 * 1.25, x + s2 * 0.7, y + 4); }
       case "castle": {
         const [x, y] = this.anchor(e, c), Pc = this.assets.pieces.castle, sc = (e.scale ?? 0.36) * 0.9;
@@ -848,7 +872,7 @@ class Engine {
     const out = [], name = i => `${i.e.kind}:${tr(i.e.text || i.e.lines || i.e.label || i.e.name, lang).split("\n")[0].slice(0, 24)}`;
     for (let a = 0; a < vis.length; a++) for (let b = a + 1; b < vis.length; b++) {
       const A = vis[a], B = vis[b];
-      const TEXT = { label: 1, tag: 1, note: 1, card: 1, caption: 1, stamp: 1, flag: 1, year: 1, ink: 1, piece: 1 };
+      const TEXT = { label: 1, tag: 1, note: 1, card: 1, caption: 1, stamp: 1, flag: 1, year: 1, ink: 1, piece: 1, photo: 1 };
       if (!TEXT[A.e.kind] || !TEXT[B.e.kind]) { if (!(TEXT[A.e.kind] && A.e.kind !== "label") && !(TEXT[B.e.kind] && B.e.kind !== "label")) continue; }
       if ((A.e.kind === "label" && B.on < 1) || (B.e.kind === "label" && A.on < 1)) continue;
       const o = overlap(A.bx, B.bx); if (o > 4) out.push({ t: +t.toFixed(2), step: this.stepAt(t), a: name(A), b: name(B), px: Math.round(o) });

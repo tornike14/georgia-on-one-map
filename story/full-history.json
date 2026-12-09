@@ -12367,6 +12367,27 @@
      },
      "size": 50,
      "ang": -3
+    },
+    {
+     "kind": "photo",
+     "at": 1.7,
+     "src": "assets/photos/black-flag-1989.jpg",
+     "x": 315,
+     "y": 872,
+     "w": 455,
+     "ang": 2,
+     "caption": {
+      "en": "A black flag in Tbilisi, 1989",
+      "ka": "შავი დროშა, თბილისი, 1989"
+     },
+     "credit": {
+      "en": "Photo: photographer not confirmed",
+      "ka": "ფოტო: ავტორი დაუდგენელია"
+     },
+     "page": null,
+     "license": "All rights reserved",
+     "license_url": null,
+     "edit": "as received"
     }
    ],
    "mark": false
@@ -13058,6 +13079,27 @@
      },
      "size": 40,
      "ang": 7
+    },
+    {
+     "kind": "photo",
+     "at": 1.7,
+     "src": "assets/photos/rose-revolution-rose.jpg",
+     "x": 330,
+     "y": 805,
+     "w": 440,
+     "ang": -2,
+     "caption": {
+      "en": "A rose held up over the crowd, Tbilisi, 23 November 2003",
+      "ka": "ვარდი ხალხის თავზე, თბილისი, 2003 წლის 23 ნოემბერი"
+     },
+     "credit": {
+      "en": "Photo: Unknown author · CC BY-SA 4.0 · Wikimedia Commons",
+      "ka": "ფოტო: ავტორი უცნობია · CC BY-SA 4.0 · Wikimedia Commons"
+     },
+     "page": "https://commons.wikimedia.org/wiki/File:Rose_Revolution_Rose.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "edit": "resized"
     }
    ],
    "mark": true
@@ -13495,6 +13537,27 @@
      "size": 50,
      "ang": -3,
      "color": "red"
+    },
+    {
+     "kind": "photo",
+     "at": 1.7,
+     "src": "assets/photos/russian-army-2008.jpg",
+     "x": 320,
+     "y": 862,
+     "w": 400,
+     "ang": 2,
+     "caption": {
+      "en": "Russian army column near Zugdidi, September 2008",
+      "ka": "რუსული ჯარის კოლონა ზუგდიდთან, 2008 წლის სექტემბერი"
+     },
+     "credit": {
+      "en": "Photo: Giorgi Abdaladze · CC BY-SA 4.0 · Wikimedia Commons",
+      "ka": "ფოტო: გიორგი აბდალაძე · CC BY-SA 4.0 · Wikimedia Commons"
+     },
+     "page": "https://commons.wikimedia.org/wiki/File:Russian_army_in_Georgia,_2008_(1).jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "edit": "resized"
     }
    ],
    "mark": false
@@ -13693,6 +13756,27 @@
      },
      "size": 50,
      "ang": -3
+    },
+    {
+     "kind": "photo",
+     "at": 1.7,
+     "src": "assets/photos/eu-flag-protest-2024.jpg",
+     "x": 280,
+     "y": 878,
+     "w": 290,
+     "ang": -2,
+     "caption": {
+      "en": "EU flag over the protest, Tbilisi, December 2024",
+      "ka": "ევროკავშირის დროშა აქციაზე, თბილისი, 2024 დეკემბერი"
+     },
+     "credit": {
+      "en": "Photo: Kober · CC0 · Wikimedia Commons",
+      "ka": "ფოტო: Kober · CC0 · Wikimedia Commons"
+     },
+     "page": "https://commons.wikimedia.org/wiki/File:Georgian_pro-democracy_protests_in_Tbilisi._2024_24.jpg",
+     "license": "CC0",
+     "license_url": null,
+     "edit": "cropped and resized"
     }
    ],
    "mark": false
